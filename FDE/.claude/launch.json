@@ -14,6 +14,12 @@
       "runtimeExecutable": "bash",
       "runtimeArgs": ["-c", "export PATH=$HOME/.nvm/versions/node/v22.23.5/bin:$PATH && cd '../Guidance Nexus/guidance-nexus/apps/desktop' && VITE_NEXUS_URL=http://127.0.0.1:8765 VITE_NEXUS_TOKEN=dev-token-not-a-secret-01 npm run dev"],
       "port": 1420
+    },
+    {
+      "name": "client-overview",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /private/tmp/claude-501/-Users-deli--claude-spares-spare-em59og/c5c74fbe-e9ad-4acd-ae87-c5ebe13d7751/scratchpad/site && exec python3 -m http.server 4190 --bind 127.0.0.1"],
+      "port": 4190
     }
   ]
 }

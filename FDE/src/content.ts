@@ -31,9 +31,46 @@ export const teamMembers = [
 // Real photos from talks and community events (captions are in each language's ui.about.field).
 export const fieldPhotos = [
   "/images/field/ai-summit.webp",
+  "/images/field/cursor-bkk-floor.webp",
+  "/images/field/cursor-bkk-talk.webp",
+  "/images/field/cursor-bkk-speaker.webp",
+  "/images/field/cursor-bkk-builders.webp",
+  "/images/field/openai-academy-session.webp",
+  "/images/field/ai-builders-forum.webp",
   "/images/field/cursor-meetup.webp",
   "/images/field/brew-build-emsphere.webp",
   "/images/field/brew-build-tdp.webp",
+  "/images/field/digitech-asean-hall.webp",
+  "/images/field/digitech-asean.webp",
+];
+
+// Verified credentials. Each url opens the issuer's own verification page.
+export type CertificateGroup = {
+  issuer: string;
+  round?: boolean;
+  items: { title: string; image: string; url: string }[];
+};
+
+export const certificates: CertificateGroup[] = [
+  {
+    issuer: "OpenAI Academy",
+    round: true,
+    items: [
+      { title: "Design and Build Agentic Systems", image: "/images/certs/openai-agentic-systems.webp", url: "https://oaiacademy.credential.net/8dd6e9d9-5c1d-469b-ae8d-5071a09af4f4#acc.fq8tUMLl" },
+      { title: "Build with Retrieval-Augmented Generation", image: "/images/certs/openai-rag.webp", url: "https://oaiacademy.credential.net/eebd1575-fa1d-4fe3-a6dd-ddb409e5b340#acc.edSWnNCi" },
+    ],
+  },
+  {
+    issuer: "Palantir Learn",
+    items: [{ title: "Foundry & AIP Builder Foundations", image: "/images/certs/palantir-foundry-aip.webp", url: "https://verify.skilljar.com/c/s8dmum7gthnj" }],
+  },
+  {
+    issuer: "Claude Academy",
+    items: [
+      { title: "Claude 101", image: "/images/certs/claude-101.webp", url: "https://academy.claude.com/verify/623089be3c39ff570343f35b8b9b2caa" },
+      { title: "Claude Code in Action", image: "/images/certs/claude-code-in-action.webp", url: "https://academy.claude.com/verify/3e901951ca9ac12063b9e6cb3fcb6c27" },
+    ],
+  },
 ];
 
 // Background photos in /public/images. Each name has a full-size .webp and a "-1280" version.
@@ -319,9 +356,24 @@ export const en = {
         { role: "Marketing & Growth", skills: ["Content strategy", "SEO & analytics", "Brand development"] },
         { role: "UX/UI Designer", skills: ["User research", "Interface design", "Design systems"] },
       ],
+      certsEyebrow: "Credentials",
+      certsTitle: "Trained and certified by the companies building AI.",
       fieldEyebrow: "In the field",
       fieldTitle: "Part of Bangkok's AI and builder community.",
-      field: ["Speaking on AI automation and intelligent agents, AI Summit", "Building with the Cursor developer community", "Brew & Build, EmSphere, Bangkok", "Brew & Build #1, True Digital Park, Bangkok"],
+      field: [
+        "Speaking on AI automation and intelligent agents, AI Summit",
+        "Hands-on builder session, Cursor Bangkok",
+        "Community talk, Cursor Bangkok",
+        "With builders and speakers, Cursor Bangkok",
+        "Pair-building with the Cursor Bangkok community",
+        "OpenAI Academy live workshop",
+        "AI engineering and builder forum",
+        "Building with the Cursor developer community",
+        "Brew & Build, EmSphere, Bangkok",
+        "Brew & Build #1, True Digital Park, Bangkok",
+        "The future of AI, DigiTech ASEAN Thailand AI Connect 2026",
+        "DigiTech ASEAN Thailand AI Connect 2026",
+      ],
       companyEyebrow: "The company",
       factCompany: "Company",
       factBase: "Based in",

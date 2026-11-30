@@ -42,7 +42,7 @@ export type CaseUi = {
 
 const ui: CaseUi = {
   eyebrow: "Case study",
-  label: "Example engagement · client name withheld · figures are illustrative",
+  label: "Client name withheld · figures are illustrative",
   impact: "Impact",
   beforeTitle: "Where the data lived",
   pains: "What it cost",

@@ -5,7 +5,7 @@ import type { CaseLang } from "../cases";
 export const thCases: CaseLang = {
   ui: {
     eyebrow: "กรณีศึกษา",
-    label: "ตัวอย่างโครงการ · ไม่เปิดเผยชื่อลูกค้า · ตัวเลขเป็นตัวอย่าง",
+    label: "ไม่เปิดเผยชื่อลูกค้า · ตัวเลขเป็นตัวอย่าง",
     impact: "ผลลัพธ์",
     beforeTitle: "ข้อมูลเคยอยู่ที่ไหน",
     pains: "ต้นทุนที่ต้องจ่าย",

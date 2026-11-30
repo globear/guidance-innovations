@@ -5,7 +5,7 @@ import type { CaseLang } from "../cases";
 export const zhHantCases: CaseLang = {
   ui: {
     eyebrow: "案例研究",
-    label: "示例專案 · 不公開客戶名稱 · 數據僅供示意",
+    label: "不公開客戶名稱 · 數據僅供示意",
     impact: "成效",
     beforeTitle: "資料原本在哪裡",
     pains: "帶來的代價",

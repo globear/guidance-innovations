@@ -5,7 +5,7 @@ import type { CaseLang } from "../cases";
 export const msCases: CaseLang = {
   ui: {
     eyebrow: "Kajian kes",
-    label: "Contoh projek · nama pelanggan dirahsiakan · angka adalah ilustrasi",
+    label: "Nama pelanggan dirahsiakan · angka adalah ilustrasi",
     impact: "Impak",
     beforeTitle: "Di mana data disimpan",
     pains: "Kosnya",

@@ -5,7 +5,7 @@ import type { CaseLang } from "../cases";
 export const viCases: CaseLang = {
   ui: {
     eyebrow: "Nghiên cứu điển hình",
-    label: "Dự án minh họa · không nêu tên khách hàng · số liệu mang tính minh họa",
+    label: "Không nêu tên khách hàng · số liệu mang tính minh họa",
     impact: "Kết quả",
     beforeTitle: "Dữ liệu từng nằm ở đâu",
     pains: "Cái giá phải trả",

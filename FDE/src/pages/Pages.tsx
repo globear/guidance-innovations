@@ -7,7 +7,7 @@ import Select from "../components/Select";
 import Journey from "../components/Journey";
 import { CaseStory } from "./Case";
 import { caseContent } from "../cases";
-import { brand, contact, en, fieldPhotos, photos, teamMembers } from "../content";
+import { brand, certificates, contact, en, fieldPhotos, photos, teamMembers } from "../content";
 import { sendBooking, summary, type Booking } from "../booking";
 import { useLang } from "../i18n";
 import { lenis } from "../motion";
@@ -253,12 +253,86 @@ export function About() {
       <section className="section tight">
         <div className="wrap">
           <div className="split" style={{ marginBottom: 48 }}>
+            <span className="eyebrow">{t.certsEyebrow}</span>
+            <h2 className="h2" data-split>{t.certsTitle}</h2>
+          </div>
+          <div className="certs" data-stagger>
+            {certificates.map((group, i) => {
+              const single = group.items.length === 1 ? group.items[0] : null;
+              const head = (
+                <span className="cert-head">
+                  <span className="cert-k">0{i + 1}</span>
+                  <span className="cert-issuer">{group.issuer}</span>
+                </span>
+              );
+              const art = (
+                <span className={`cert-art ${group.items.length > 1 ? "is-pair" : ""}`} aria-hidden="true">
+                  {group.items.map((item) => (
+                    <img key={item.url} src={item.image} alt="" loading="lazy" decoding="async" />
+                  ))}
+                </span>
+              );
+              if (single) {
+                return (
+                  <a
+                    className={`cert ${group.round ? "is-round" : ""}`}
+                    key={single.url}
+                    href={single.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${group.issuer} — ${single.title}`}
+                  >
+                    {art}
+                    {head}
+                    <div className="cert-list">
+                      <span className="cert-row">
+                        <span className="cert-row-title">{single.title}</span>
+                        <span className="cert-arrow" aria-hidden="true">↗</span>
+                      </span>
+                    </div>
+                  </a>
+                );
+              }
+              return (
+                <div className={`cert is-multi ${group.round ? "is-round" : ""}`} key={group.issuer}>
+                  {art}
+                  {head}
+                  <div className="cert-list">
+                    {group.items.map((item) => (
+                      <a
+                        className="cert-row"
+                        key={item.url}
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${group.issuer} — ${item.title}`}
+                      >
+                        <span className="cert-row-title">{item.title}</span>
+                        <span className="cert-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="section tight">
+        <div className="wrap">
+          <div className="split" style={{ marginBottom: 48 }}>
             <span className="eyebrow">{t.fieldEyebrow}</span>
             <h2 className="h2" data-split>{t.fieldTitle}</h2>
           </div>
           <div className="field-grid" data-stagger>
             {fieldPhotos.map((src, i) => (
-              <figure key={src}><img src={src} alt={t.field[i]} loading="lazy" decoding="async" /><figcaption>{t.field[i]}</figcaption></figure>
+              <figure key={src}>
+                <img src={src} alt={t.field[i]} loading="lazy" decoding="async" />
+                <figcaption>
+                  <span className="fg-k">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{t.field[i]}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
