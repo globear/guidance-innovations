@@ -181,6 +181,24 @@ export const msSite: SiteText = {
     ],
     addon: "Tambahan",
   },
+  team: {
+    lead: "Reed mengetuai projek anda sejak panggilan pertama. Setiap pakar bertanggungjawab atas satu bahagian.",
+    does: [
+      "Mengetuai projek anda. Masuk ke operasi anda, memahami cara ia sebenarnya berjalan, kemudian mereka bentuk dan membina sistem bersama anda.",
+      "Membina sambungan ke ERP dan pangkalan data anda, supaya hasil yang diluluskan masuk ke tempat yang betul.",
+      "Menerangkan kerja kami dalam bahasa mudah, supaya anda tahu apa yang anda dapat.",
+      "Mereka bentuk skrin kelulusan yang digunakan pasukan anda, supaya setiap keputusan jelas dan pantas.",
+    ],
+    check: {
+      eyebrow: "Semak kami", title: "Jangan percaya kata-kata kami sahaja.",
+      items: [
+        { t: "Semak sijil", b: "Setiap satu dibuka di laman web pengeluarnya sendiri." },
+        { t: "Bercakap dengan jurutera", b: "Panggilan pertama anda ialah dengan orang yang akan membina sistem anda." },
+        { t: "Lihat pada data anda sendiri", b: "Mulakan dengan penilaian data. Anda membaca laporan sebelum apa-apa dibina." },
+        { t: "Dapatkan secara bertulis", b: "Setiap projek ada perjanjian pemprosesan data, dan apa yang kami bina adalah milik anda." },
+      ],
+    },
+  },
   caseSteps: {
     approve: "Orang yang dinamakan meluluskan setiap tindakan sehingga ia dipercayai.",
     expand: "Sambungan, peta dan skrin kelulusan digunakan semula untuk aliran kerja seterusnya, jadi ia lebih cepat dan lebih murah.",

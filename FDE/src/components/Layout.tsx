@@ -84,7 +84,7 @@ export default function Layout() {
           </div>
         </div>
       </header>
-      <div className={`mobile-menu ${open ? "open" : ""}`}>
+      <div data-lenis-prevent className={`mobile-menu ${open ? "open" : ""}`}>
         {links.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
         <Link to="/consultation" className="accent">{t.nav.book} →</Link>
         <button className="mobile-lang" onClick={() => { setOpen(false); openPicker(); }}>{t.footer.language} · {LANGS.find((l) => l.code === lang)!.label}</button>

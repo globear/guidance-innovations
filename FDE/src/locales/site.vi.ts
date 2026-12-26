@@ -181,6 +181,24 @@ export const viSite: SiteText = {
     ],
     addon: "Bổ sung",
   },
+  team: {
+    lead: "Reed phụ trách dự án của bạn từ cuộc gọi đầu tiên. Mỗi chuyên gia chịu trách nhiệm một phần.",
+    does: [
+      "Phụ trách dự án của bạn. Đến tận nơi, tìm hiểu cách công việc thực sự vận hành, rồi thiết kế và xây hệ thống cùng bạn.",
+      "Xây các kết nối tới ERP và cơ sở dữ liệu của bạn, để kết quả đã duyệt vào đúng chỗ.",
+      "Giải thích công việc của chúng tôi bằng lời dễ hiểu, để bạn biết mình nhận được gì.",
+      "Thiết kế màn hình phê duyệt mà đội ngũ của bạn dùng, để mỗi quyết định rõ ràng và nhanh chóng.",
+    ],
+    check: {
+      eyebrow: "Kiểm chứng", title: "Đừng chỉ tin lời chúng tôi.",
+      items: [
+        { t: "Kiểm tra chứng chỉ", b: "Mỗi chứng chỉ mở ngay trên trang web của đơn vị cấp." },
+        { t: "Nói chuyện với kỹ sư", b: "Cuộc gọi đầu tiên là với chính người sẽ xây hệ thống cho bạn." },
+        { t: "Xem trên dữ liệu của bạn", b: "Bắt đầu bằng đánh giá dữ liệu. Bạn đọc báo cáo trước khi xây bất cứ thứ gì." },
+        { t: "Có văn bản rõ ràng", b: "Mỗi dự án đều có thỏa thuận xử lý dữ liệu, và những gì chúng tôi xây là của bạn." },
+      ],
+    },
+  },
   caseSteps: {
     approve: "Người được chỉ định duyệt từng hành động cho đến khi đủ tin cậy.",
     expand: "Các kết nối, bản đồ và màn hình phê duyệt được dùng lại cho quy trình tiếp theo, nên nhanh hơn và ít tốn kém hơn.",

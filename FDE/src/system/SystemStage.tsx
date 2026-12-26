@@ -25,9 +25,10 @@ function Flat() {
 
 /**
  * The 3D system model. `view` picks the camera (0–6 = story steps, 7 = everything).
+ * `unfold` (home hero) starts with the layers folded together and opens them once, when first seen.
  * `drag` lets the visitor turn it; otherwise it only drifts with the pointer.
  */
-export default function SystemStage({ view, drag = false, className = "" }: { view: number; drag?: boolean; className?: string }) {
+export default function SystemStage({ view, unfold = false, drag = false, className = "" }: { view: number; unfold?: boolean; drag?: boolean; className?: string }) {
   const { lang } = useLang();
   const t = siteContent(lang).stage;
   const box = useRef<HTMLDivElement>(null);
@@ -54,7 +55,7 @@ export default function SystemStage({ view, drag = false, className = "" }: { vi
         const { SystemScene } = await import("./scene");
         if (dead) return;
         const s = new SystemScene({
-          canvas: canvas.current!, panel: t.panel, still: reducedMotion(), font,
+          canvas: canvas.current!, panel: t.panel, still: reducedMotion(), fold: unfold, font,
           onFrame: (project) => { const placed: { x: number; y: number; half: number }[] = []; ORDER.forEach((id) => {
             const node = labels.current[id];
             if (!node) return;
@@ -75,6 +76,7 @@ export default function SystemStage({ view, drag = false, className = "" }: { vi
         });
         scene.current = s;
         s.setView(viewRef.current);
+        if (unfold) s.open();
         ro = new ResizeObserver(() => { widths.clear(); s.resize(el.clientWidth, el.clientHeight); });
         ro.observe(el);
         s.resize(el.clientWidth, el.clientHeight);

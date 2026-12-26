@@ -271,6 +271,9 @@ be seen).
   lighting effects, no perspective tricks. Labels are HTML, mono, in the visitor's language.
 - **Views:** 0–6 are the seven story steps, 7 (`OVERVIEW`) shows everything. Change the camera by
   passing `view`; don't build a second scene.
+- **Hero:** the model is full size and runs to the right edge. The layers start folded together and spring
+  open once when first seen (`unfold`). On wide screens (1000px and up) the headline runs over the model's
+  left edge, on a soft dark shade so it stays readable, and the text block is centred vertically.
 - **Where:** home hero (≥ 1000px; tablets get the network drawing, phones the photo), the home story,
   `/system` and `/data-assessment`.
 - **Rules:** it draws only while on screen, renders one still frame with reduced motion, and falls
@@ -320,7 +323,11 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
   with `rgba(10,10,11,…)` gradients; industry cards at 50% (70% on hover, slow 1.04 zoom).
 - No illustrations, no glossy 3D renders, no AI-generated people. Diagrams are drawn in SVG with
   the tokens above. The one 3D piece is the system model (§6), drawn as a line drawing.
-- Team photos: square, slight desaturation (`grayscale(.15)`) that lifts on hover.
+- Team: no portrait cards. Reed leads (`.lead-member`) with one real event photo; the others are three
+  text columns (`.team`) that say what each person does for the client. "Check us" (`.check-us`) follows, with
+  four links a visitor can verify. Only put claims there that the site can back up.
+- Community photos are grouped by event (`fieldEvents`), Reed visible first. Use camera originals, never
+  AI-altered versions, and no photo whose event or place is unknown.
 
 ---
 

@@ -21,27 +21,15 @@ export const media = {
 };
 
 // Team, in the same order as ui.about.team (roles and skills are translated there).
-export const teamMembers = [
-  { name: "Reed", photo: "/images/team/reed.webp" },
-  { name: "Denis", photo: "/images/team/denis.webp" },
-  { name: "Best", photo: "/images/team/best.webp" },
-  { name: "Ye", photo: "/images/team/ye.webp" },
-];
+export const teamMembers = ["Reed", "Denis", "Best", "Ye"];
 
-// Real photos from talks and community events (captions are in each language's ui.about.field).
-export const fieldPhotos = [
-  "/images/field/ai-summit.webp",
-  "/images/field/cursor-bkk-floor.webp",
-  "/images/field/cursor-bkk-talk.webp",
-  "/images/field/cursor-bkk-speaker.webp",
-  "/images/field/cursor-bkk-builders.webp",
-  "/images/field/openai-academy-session.webp",
-  "/images/field/ai-builders-forum.webp",
-  "/images/field/cursor-meetup.webp",
-  "/images/field/brew-build-emsphere.webp",
-  "/images/field/brew-build-tdp.webp",
-  "/images/field/digitech-asean-hall.webp",
-  "/images/field/digitech-asean.webp",
+// Photos from community events. The three cursor-bkk photos of Reed are cut from the camera originals. Captions are in each language's ui.about.field, in this
+// order: the founder photo first, then the gallery from top to bottom.
+export const founderPhoto = "/images/field/cursor-bkk-floor.webp";
+export const fieldEvents = [
+  { name: "Cursor community, Bangkok", photos: ["cursor-meetup", "cursor-bkk-builders", "cursor-bkk-speaker", "cursor-bkk-talk"] },
+  { name: "Brew & Build, Bangkok", photos: ["brew-build-emsphere", "brew-build-tdp"] },
+  { name: "DigiTech ASEAN Thailand AI Connect 2026", photos: ["digitech-asean-hall", "digitech-asean"] },
 ];
 
 // Verified credentials. Each url opens the issuer's own verification page.
@@ -375,14 +363,11 @@ export const en = {
       fieldEyebrow: "In the field",
       fieldTitle: "Part of Bangkok's AI and builder community.",
       field: [
-        "Speaking on AI automation and intelligent agents, AI Summit",
         "Hands-on builder session, Cursor Bangkok",
-        "Community talk, Cursor Bangkok",
-        "With builders and speakers, Cursor Bangkok",
-        "Pair-building with the Cursor Bangkok community",
-        "OpenAI Academy live workshop",
-        "AI engineering and builder forum",
         "Building with the Cursor developer community",
+        "Pair-building with the Cursor Bangkok community",
+        "With builders and speakers, Cursor Bangkok",
+        "Community talk, Cursor Bangkok",
         "Brew & Build, EmSphere, Bangkok",
         "Brew & Build #1, True Digital Park, Bangkok",
         "The future of AI, DigiTech ASEAN Thailand AI Connect 2026",
@@ -393,7 +378,7 @@ export const en = {
       factBase: "Based in",
       factBaseV: "Thailand",
       factEmail: "Email",
-      eyebrow: "About", title: "A small team that works like your own engineers.",
+      eyebrow: "About", title: "A team that works like your own engineers.",
       lead: "Guidance Innovations is an AI forward-deployed engineering company. You work directly with the engineer who builds your system, from the first conversation to every update after.",
       bringEyebrow: "What we bring", bringTitle: "Hands-on, end to end.",
     },

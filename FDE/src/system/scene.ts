@@ -3,7 +3,7 @@
 // back down into the ERP. Drawn as a technical model: ink fills, 1px hairlines, one orange.
 // Loaded on demand (see SystemStage.tsx), so three.js never blocks the first paint.
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, DirectionalLight, EdgesGeometry,
+  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, DirectionalLight, EdgesGeometry,
   Group, InstancedMesh, Line, LineBasicMaterial, LineSegments, LinearFilter, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   Object3D, PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type Material,
 } from "three";
@@ -20,6 +20,11 @@ export type LabelId =
 
 const PAPER = 0xefeee9, INK2 = 0x17171a, ACCENT = 0xff5a1f;
 const LAYER_Y = [0, 2.95, 5.2, 7.75, 10.1];
+// Folded: the same layers resting close together, their contents pressed flatter (see `warp`).
+const FOLD_Y = [0, 1.0, 1.45, 2.3, 3.6];
+const FOLD_K = [0.5, 1, 0.5, 0.62, 1];
+const TOP = [1.85, 0.1, 1.35, 1.6, 2.8]; // how far each layer's contents rise above its floor
+const FOLD_VIEW = { y: 3.05, w: 14.6 };
 const AZ = -0.62; // resting angle of the camera around the model
 
 type View = { y: number; h: number; w: number; az: number; el: number; x?: number; focus: number[]; labels: LabelId[] };
@@ -60,7 +65,7 @@ const PARTS: LabelId[] = ["context", "tools", "guardrails", "rules", "log"];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-export type SceneOptions = { canvas: HTMLCanvasElement; panel: PanelText; still: boolean; font: string; onFrame: (project: (id: LabelId) => { x: number; y: number; o: number }) => void };
+export type SceneOptions = { canvas: HTMLCanvasElement; panel: PanelText; still: boolean; fold: boolean; font: string; onFrame: (project: (id: LabelId) => { x: number; y: number; o: number }) => void };
 
 export class SystemScene {
   private renderer: WebGLRenderer;
@@ -77,11 +82,19 @@ export class SystemScene {
   private cur = { y: 5.55, h: 16.4, w: 13.6, az: AZ, el: 0.3, x: 0.2 };
   private em = [1, 1, 1, 1, 1, 1, 1];
   private groups: Group[] = [];
+  /** Per layer: the rigid contents, how far it has opened (0 folded, 1 open) and its speed. */
+  private solids: Group[] = [];
+  private lift: { p: number; v: number }[] = [];
+  private openTo = 1;
+  private openAt = 0;
+  /** Lines that run between layers, so they stretch as the layers move. */
+  private ropes: { attr: BufferAttribute; ys: number[] }[] = [];
   private mats: { m: Material & { opacity: number }; layer: number; base: number }[] = [];
   private anchors = new Map<LabelId, { p: Vector3; layer: number; o: number }>();
   private drawers: { mesh: Object3D; z: number; i: number; sys: LabelId }[] = [];
   private cubes: Object3D[] = [];
   private hot: LineBasicMaterial[] = [];
+  private plates: { m: MeshLambertMaterial; layer: number; base: number }[] = [];
   private streams: { curve: CatmullRomCurve3; layer: number; accent: boolean; n: number }[] = [];
   private dots!: { paper: InstancedMesh; accent: InstancedMesh };
   private panel!: { tex: CanvasTexture; ctx: CanvasRenderingContext2D; state: number };
@@ -97,7 +110,9 @@ export class SystemScene {
     const sun = new DirectionalLight(0xffffff, 1.9);
     sun.position.set(-4, 9, 7);
     this.scene.add(sun);
-    for (let i = 0; i < 7; i++) { const g = new Group(); this.groups.push(g); this.scene.add(g); }
+    for (let i = 0; i < 7; i++) { const g = new Group(), s = new Group(); g.add(s); this.groups.push(g); this.solids.push(s); this.scene.add(g); }
+    this.openTo = o.fold ? 0 : 1;
+    this.lift = LAYER_Y.map(() => ({ p: this.openTo, v: 0 }));
     this.buildSystems();
     this.buildConnectors();
     this.buildMap();
@@ -120,18 +135,35 @@ export class SystemScene {
     const g = new BoxGeometry(w, h, d);
     const m = new Mesh(g, f);
     m.add(new LineSegments(new EdgesGeometry(g), s));
-    this.groups[layer].add(m);
+    this.solids[layer].add(m);
     return m;
   }
   private line(layer: number, pts: Vector3[], m: Material) {
     const l = new Line(new BufferGeometry().setFromPoints(pts), m);
-    this.groups[layer].add(l);
+    this.solids[layer].add(l);
     return l;
+  }
+  private rope(layer: number, pts: Vector3[], m: Material) {
+    const l = new Line(new BufferGeometry().setFromPoints(pts), m);
+    l.frustumCulled = false;
+    this.groups[layer].add(l);
+    this.ropes.push({ attr: l.geometry.getAttribute("position") as BufferAttribute, ys: pts.map((p) => p.y) });
+  }
+  private floor(i: number) { return lerp(FOLD_Y[i], LAYER_Y[i], this.lift[i].p); }
+  private press(i: number) { return lerp(FOLD_K[i], 1, clamp(this.lift[i].p)); }
+  /** Where a height in the open model sits right now: rigid inside a layer, stretched between layers. */
+  private warp(y: number) {
+    let i = 4;
+    while (i > 0 && y < LAYER_Y[i]) i--;
+    const top = LAYER_Y[i] + TOP[i];
+    if (y <= top || i === 4) return this.floor(i) + (y - LAYER_Y[i]) * this.press(i);
+    return lerp(this.floor(i) + TOP[i] * this.press(i), this.floor(i + 1), (y - top) / (LAYER_Y[i + 1] - top));
   }
   /** Floor plate of a layer: a hairline frame with a fine grid. */
   private plate(layer: number, w: number, d: number, y: number, fillOpacity: number, step = 1) {
     const f = this.fill(layer, 0x101012, fillOpacity);
-    (f as MeshLambertMaterial).depthWrite = false;
+    f.depthWrite = false;
+    this.plates.push({ m: f, layer, base: fillOpacity });
     const m = this.box(layer, w, 0.08, d, f, this.stroke(layer, 0.6));
     m.position.y = y;
     m.renderOrder = -1;
@@ -139,7 +171,7 @@ export class SystemScene {
     for (let x = -w / 2 + step; x < w / 2 - 0.01; x += step) pts.push(new Vector3(x, y + 0.045, -d / 2), new Vector3(x, y + 0.045, d / 2));
     for (let z = -d / 2 + step; z < d / 2 - 0.01; z += step) pts.push(new Vector3(-w / 2, y + 0.045, z), new Vector3(w / 2, y + 0.045, z));
     const grid = new LineSegments(new BufferGeometry().setFromPoints(pts), this.stroke(layer, 0.12));
-    this.groups[layer].add(grid);
+    this.solids[layer].add(grid);
   }
   private anchor(id: LabelId, layer: number, x: number, y: number, z: number) { this.anchors.set(id, { p: new Vector3(x, y, z), layer, o: 0 }); }
 
@@ -163,7 +195,7 @@ export class SystemScene {
         dr.add(dm, handle);
         const z = s.z + s.d / 2;
         dr.position.set(s.x, y0 + 0.09 + dh * (i + 0.5), z);
-        this.groups[0].add(dr);
+        this.solids[0].add(dr);
         this.drawers.push({ mesh: dr, z, i, sys: s.id });
       }
       if (!s.drawers) {
@@ -173,11 +205,11 @@ export class SystemScene {
         else for (let i = 1; i < 6; i++) pts.push(new Vector3(-s.w * 0.36, 0, -s.d / 2 + (s.d * i) / 6), new Vector3(s.w * (i % 2 ? 0.36 : 0.12), 0, -s.d / 2 + (s.d * i) / 6));
         const l = new LineSegments(new BufferGeometry().setFromPoints(pts), soft);
         l.position.set(s.x, top, s.z);
-        this.groups[0].add(l);
+        this.solids[0].add(l);
         if (s.id === "excel") for (let i = 1; i < 4; i++) {
           const ring = new LineSegments(new EdgesGeometry(new BoxGeometry(s.w, 0.001, s.d)), soft);
           ring.position.set(s.x, y0 + 0.05 + (s.h * i) / 4, s.z);
-          this.groups[0].add(ring);
+          this.solids[0].add(ring);
         }
       }
       this.anchor(s.id, 0, s.x, y0 + s.h + 0.42, s.z);
@@ -192,15 +224,15 @@ export class SystemScene {
     this.line(1, [new Vector3(-w, y, -d), new Vector3(w, y, -d), new Vector3(w, y, d), new Vector3(-w, y, d), new Vector3(-w, y, -d)], frame);
     const marks: Vector3[] = [];
     for (let x = -4; x <= 4; x += 2) for (let z = -2; z <= 2; z += 2) marks.push(new Vector3(x - 0.08, y, z), new Vector3(x + 0.08, y, z), new Vector3(x, y, z - 0.08), new Vector3(x, y, z + 0.08));
-    this.groups[1].add(new LineSegments(new BufferGeometry().setFromPoints(marks), this.stroke(1, 0.4)));
+    this.solids[1].add(new LineSegments(new BufferGeometry().setFromPoints(marks), this.stroke(1, 0.4)));
     SYSTEMS.forEach((s) => {
       const g = new BoxGeometry(0.42, 0.14, 0.42);
       const p = new Mesh(g, this.fill(1, 0x1d1d20));
       p.position.set(s.x, y, s.z);
       p.add(new LineSegments(new EdgesGeometry(g), port));
-      this.groups[1].add(p);
+      this.solids[1].add(p);
       const top = LAYER_Y[0] + s.h + 0.06, up = LAYER_Y[2] - 0.05;
-      this.line(1, [new Vector3(s.x, top, s.z), new Vector3(s.x, up, s.z)], wire);
+      this.rope(1, [new Vector3(s.x, top, s.z), new Vector3(s.x, up, s.z)], wire);
       this.streams.push({ curve: new CatmullRomCurve3([new Vector3(s.x, top, s.z), new Vector3(s.x, (top + up) / 2, s.z), new Vector3(s.x, up, s.z)]), layer: 1, accent: false, n: s.id === "erp" ? 7 : 4 });
     });
     this.anchor("connectors", 1, 3.6, y + 0.35, 1.45);
@@ -231,7 +263,7 @@ export class SystemScene {
     });
     // The map feeds the agent above it.
     const from = pos.get("product")!, to = new Vector3(0, LAYER_Y[3] + 0.1, 0);
-    this.line(3, [from, to], this.stroke(3, 0.3));
+    this.rope(3, [from, to], this.stroke(3, 0.3));
     this.streams.push({ curve: new CatmullRomCurve3([from, from.clone().lerp(to, 0.5), to]), layer: 3, accent: false, n: 4 });
     this.anchor("L2", 2, -5.2, y, 3);
   }
@@ -246,7 +278,7 @@ export class SystemScene {
       if (i === 0) c.add(new Mesh(g, this.track(new MeshLambertMaterial({ color: ACCENT }), 3, 1)));
       c.add(new LineSegments(new EdgesGeometry(g), this.stroke(3, i === 0 ? 1 : 0.7 - i * 0.18, i === 0 ? ACCENT : PAPER)));
       c.position.set(0, cy, 0);
-      this.groups[3].add(c);
+      this.solids[3].add(c);
       this.cubes.push(c);
     });
     const tab = this.fill(3, 0x222226), edge = this.stroke(3, 0.75), link = this.stroke(3, 0.3);
@@ -262,7 +294,7 @@ export class SystemScene {
     this.anchor("L3", 3, -3.9, y, 2.5);
     // Agent to approval screen.
     const a = new Vector3(0, cy + 0.6, 0), b = new Vector3(0, LAYER_Y[4] - 0.05, 0);
-    this.line(4, [a, b], this.stroke(4, 0.4, ACCENT));
+    this.rope(4, [a, b], this.stroke(4, 0.4, ACCENT));
     this.streams.push({ curve: new CatmullRomCurve3([a, a.clone().lerp(b, 0.5), b]), layer: 4, accent: true, n: 2 });
   }
 
@@ -285,7 +317,7 @@ export class SystemScene {
     g.add(bm, front);
     g.position.y = y;
     g.rotation.y = -0.34;
-    this.groups[4].add(g);
+    this.solids[4].add(g);
     this.anchor("L4", 4, -2.2, LAYER_Y[4], 0.8);
     this.drawPanel(0);
   }
@@ -297,13 +329,13 @@ export class SystemScene {
       new Vector3(2.2, yTop, -0.6), new Vector3(5.4, yTop - 0.5, -0.2), new Vector3(6.5, 8, 0.7), new Vector3(6.5, 3.4, 1.7),
       new Vector3(5.5, 0.95, 2.6), new Vector3(3.2, 0.72, 2.5), new Vector3(erp.x + 0.35, 0.72, erp.z + erp.d / 2 + 0.5),
     ], false, "catmullrom", 0.35);
-    this.line(5, wb.getPoints(120), this.stroke(5, 0.95, ACCENT));
+    this.rope(5, wb.getPoints(120), this.stroke(5, 0.95, ACCENT));
     this.streams.push({ curve: wb, layer: 5, accent: true, n: 9 });
     this.anchor("writeback", 5, 6.5, 6, 1.1);
     // Learning loop: a correction becomes a rule the agent reads next time.
     const a = this.anchors.get("rules")!.p;
     const ln = new CatmullRomCurve3([new Vector3(-2.1, yTop + 0.4, 0.8), new Vector3(-4.7, yTop - 0.2, 1.1), new Vector3(-5, 9.2, 1.6), new Vector3(a.x - 0.9, a.y - 0.35, a.z + 0.3), new Vector3(a.x - 0.55, a.y - 0.5, a.z)], false, "catmullrom", 0.4);
-    this.line(6, ln.getPoints(90), this.stroke(6, 0.95, ACCENT));
+    this.rope(6, ln.getPoints(90), this.stroke(6, 0.95, ACCENT));
     this.streams.push({ curve: ln, layer: 6, accent: true, n: 6 });
     this.anchor("learn", 6, -4.95, 10, 1.3);
   }
@@ -356,6 +388,8 @@ export class SystemScene {
 
   /* ---------- control ---------- */
   setView(v: number) { this.view = v; if (this.o.still) this.settle(); }
+  /** Spring the folded layers apart (only for a scene made with `fold`). */
+  open() { this.openTo = 1; this.openAt = this.t + 0.7; if (this.o.still) this.settle(); }
   /** Pointer drift or drag, in radians around the resting angle. */
   setOrbit(x: number, y: number, now = false) { this.orbit.tx = x; this.orbit.ty = y; if (now) { this.orbit.x = x; this.orbit.y = y; } if (this.o.still) this.settle(); }
   resize(w: number, h: number) {
@@ -376,23 +410,47 @@ export class SystemScene {
     this.raf = requestAnimationFrame(this.loop);
   };
 
+  /** Each layer follows on a light spring, one after another from the bottom up. */
+  private unfold(dt: number) {
+    this.lift.forEach((l, i) => {
+      if (dt > 1) { l.p = this.openTo; l.v = 0; return; }
+      if (this.t - this.openAt >= i * 0.12) l.v += (this.openTo - l.p) * 22 * dt - l.v * 7.4 * dt;
+      l.p += l.v * dt;
+    });
+    this.solids.forEach((s, i) => {
+      if (i > 4) return;
+      s.scale.y = this.press(i);
+      s.position.y = this.floor(i) - LAYER_Y[i] * s.scale.y;
+    });
+    this.ropes.forEach(({ attr, ys }) => { ys.forEach((y, i) => attr.setY(i, this.warp(y))); attr.needsUpdate = true; });
+  }
+
   private frame(dt: number) {
     const v = VIEWS[this.view], c = this.cur;
     this.t += this.o.still ? 0 : dt;
     const k = 1 - Math.exp(-dt * 3.2);
     (["y", "h", "w", "az", "el"] as const).forEach((p) => { c[p] = lerp(c[p], v[p], k); });
     c.x = lerp(c.x, v.x ?? 0, k);
+    if (this.o.fold) this.unfold(dt);
+    const open01 = clamp(this.lift.reduce((n, l) => n + l.p, 0) / 5);
+    if (this.o.fold) { c.y = lerp(FOLD_VIEW.y, v.y, open01); c.w = lerp(FOLD_VIEW.w, v.w, open01); }
     this.orbit.x = lerp(this.orbit.x, this.orbit.tx, 1 - Math.exp(-dt * 6));
     this.orbit.y = lerp(this.orbit.y, this.orbit.ty, 1 - Math.exp(-dt * 6));
     for (let i = 0; i < 7; i++) {
       const on = v.focus.includes(i);
       // The two paths only exist in the views that talk about them; other layers stay as ghosts.
-      this.em[i] = lerp(this.em[i], on ? 1 : i >= 5 ? 0 : 0.13, k);
+      this.em[i] = lerp(this.em[i], on ? (i >= 5 ? open01 * open01 : 1) : i >= 5 ? 0 : 0.13, this.o.fold ? 1 - Math.exp(-dt * 8) : k);
       this.groups[i].visible = this.em[i] > 0.01;
     }
     this.mats.forEach(({ m, layer, base }) => { m.opacity = base * this.em[layer]; });
+    // Folded, the floors are solid so the stack reads as closed; they turn to glass as it opens.
+    if (this.o.fold) this.plates.forEach(({ m, layer, base }) => {
+      const p = clamp(this.lift[layer].p * 1.6);
+      m.opacity = lerp(1, base, p);
+      if (m.depthWrite !== p < 0.5) { m.depthWrite = p < 0.5; m.needsUpdate = true; }
+    });
 
-    const open = this.view === 0 || this.view === OVERVIEW ? 1 : 0, wb = this.view === 5 ? 1 : 0;
+    const open = this.view === 0 || this.view === OVERVIEW ? open01 : 0, wb = this.view === 5 ? 1 : 0;
     this.drawers.forEach((d) => {
       const wave = 0.5 + 0.5 * Math.sin(this.t * 0.9 + d.i * 1.7 + (d.sys === "erp" ? 0 : 2));
       const want = d.sys === "erp" && d.i === 1 ? Math.max(wb * 0.75, open * wave * 0.5) : open * wave * 0.5;
@@ -408,8 +466,9 @@ export class SystemScene {
       for (let i = 0; i < s.n; i++) {
         const p = (this.t * speed + i / s.n + si * 0.137) % 1;
         s.curve.getPointAt(p, this.dummy.position);
+        this.dummy.position.y = this.warp(this.dummy.position.y);
         const e = this.em[s.layer];
-        this.dummy.scale.setScalar(e < 0.3 ? 0 : e * Math.min(1, Math.sin(p * Math.PI) * 4));
+        this.dummy.scale.setScalar(e < 0.3 ? 0 : e * (s.layer === 2 ? 1 : open01) * Math.min(1, Math.sin(p * Math.PI) * 4));
         this.dummy.updateMatrix();
         if (s.accent) this.dots.accent.setMatrixAt(ia++, this.dummy.matrix); else this.dots.paper.setMatrixAt(ip++, this.dummy.matrix);
       }
@@ -429,8 +488,10 @@ export class SystemScene {
     const show = new Set(v.labels);
     this.o.onFrame((id) => {
       const a = this.anchors.get(id)!;
-      a.o = lerp(a.o, show.has(id) ? 1 : 0, 1 - Math.exp(-dt * 7));
-      this.tmp.copy(a.p).project(this.camera);
+      a.o = lerp(a.o, show.has(id) && open01 > 0.45 ? 1 : 0, 1 - Math.exp(-dt * 7));
+      this.tmp.copy(a.p);
+      this.tmp.y = this.warp(a.p.y);
+      this.tmp.project(this.camera);
       return { x: ((this.tmp.x + 1) / 2) * this.w, y: ((1 - this.tmp.y) / 2) * this.h, o: a.o };
     });
   }

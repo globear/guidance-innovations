@@ -27,6 +27,12 @@ export default function Home() {
   const t = c.ui;
   useTitle(c.meta.title);
   const wide = useMinWidth(1000), tablet = useMinWidth(700);
+  const status = (
+    <div className="hero-status">
+      <span><span className="dot-live" />{t.hero.status1}</span>
+      <span>{t.hero.status2}</span>
+    </div>
+  );
   return (
     <>
       <section className="hero">
@@ -36,18 +42,18 @@ export default function Home() {
         </picture>
         {tablet && !wide && <NetworkCanvas coreLabel={t.hero.core} />}
         <div className="hero-shade" />
-        {wide && <div className="hero-model"><SystemStage view={OVERVIEW} /></div>}
-        <div className="hero-status">
-          <span><span className="dot-live" />{t.hero.status1}</span>
-          <span>{t.hero.status2}</span>
-        </div>
+        {wide && <div className="hero-model"><SystemStage view={OVERVIEW} unfold /></div>}
+        {!wide && status}
         <div className="wrap">
-          <h1 className="h1 hero-title" data-split="now">{t.hero.title}</h1>
-          <div className="hero-meta">
-            <p className="lead" data-fade="0.6">{t.hero.lead}</p>
-            <div className="hero-actions" data-fade="0.8">
-              <Link to="/consultation" className="btn primary">{t.hero.book} <Arrow /></Link>
-              <Link to="/data-assessment" className="btn">{t.hero.assess}</Link>
+          <div className="hero-copy">
+            {wide && status}
+            <h1 className="h1 hero-title" data-split="now">{t.hero.title}</h1>
+            <div className="hero-meta">
+              <p className="lead" data-fade="0.6">{t.hero.lead}</p>
+              <div className="hero-actions" data-fade="0.8">
+                <Link to="/consultation" className="btn primary">{t.hero.book} <Arrow /></Link>
+                <Link to="/data-assessment" className="btn">{t.hero.assess}</Link>
+              </div>
             </div>
           </div>
           <p className="hero-legal" data-fade="1">

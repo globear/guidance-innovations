@@ -41,6 +41,7 @@ export type SiteText = {
   };
   work: { boot: { eyebrow: string; title: string; lead: string; items: TB[] } };
   leaders: { title: string; items: TB[]; addon: string };
+  team: { lead: string; does: string[]; check: { eyebrow: string; title: string; items: TB[] } };
   caseSteps: { approve: string; expand: string; expandArtifact: string };
 };
 
@@ -224,6 +225,24 @@ const en: SiteText = {
       { t: "Proof every month", b: "A short report in baht and hours, compared with the numbers we wrote down before we started." },
     ],
     addon: "Add-on",
+  },
+  team: {
+    lead: "Reed leads your project from the first call. Each specialist owns one part of it.",
+    does: [
+      "Leads your project. Comes into your operation, learns how it really runs, then designs and builds the system with you.",
+      "Builds the connections to your ERP and databases, so approved results land in the right place.",
+      "Explains our work in plain language, so you know what you're getting.",
+      "Designs the approval screens your team uses, so each decision is clear and quick.",
+    ],
+    check: {
+      eyebrow: "Check us", title: "Don't take our word for it.",
+      items: [
+        { t: "Check the certificates", b: "Each one opens on the issuer's own website." },
+        { t: "Talk to the engineer", b: "Your first call is with the person who will build your system." },
+        { t: "See it on your own data", b: "Start with a data assessment. You read the report before anything is built." },
+        { t: "Get it in writing", b: "Every project has a data processing agreement, and you own what we build." },
+      ],
+    },
   },
   caseSteps: {
     approve: "A named person approves each action until it has earned trust.",

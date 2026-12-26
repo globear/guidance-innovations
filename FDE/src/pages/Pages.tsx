@@ -7,7 +7,7 @@ import Select from "../components/Select";
 import Journey from "../components/Journey";
 import { CaseStory } from "./Case";
 import { caseContent } from "../cases";
-import { brand, certificates, contact, en, fieldPhotos, photos, teamMembers } from "../content";
+import { brand, certificates, contact, en, fieldEvents, founderPhoto, photos, teamMembers } from "../content";
 import { sendBooking, summary, type Booking } from "../booking";
 import { useLang } from "../i18n";
 import { lenis } from "../motion";
@@ -240,34 +240,55 @@ export function Security() {
   );
 }
 
+// Where each "check us" card leads: certificates, first call, data assessment, security terms.
+const CHECKS = ["#credentials", "/consultation", "/data-assessment", "/security"];
+
 export function About() {
   const { c } = useLang();
   const t = c.ui.about;
+  const team = useSite().team;
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} photo={photos.about} />
       <Founder quote />
       <section className="section tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="split" style={{ marginBottom: 48 }}>
-            <span className="eyebrow">{t.teamEyebrow}</span>
-            <h2 className="h2" data-split>{t.teamTitle}</h2>
+          <SectionHead eyebrow={t.teamEyebrow} title={t.teamTitle} lead={team.lead} />
+          <div className="lead-member">
+            <figure>
+              <img src={founderPhoto} alt={`${teamMembers[0]}. ${t.field[0]}`} loading="lazy" decoding="async" />
+              <figcaption>{t.field[0]}</figcaption>
+            </figure>
+            <div data-fade>
+              <b>{teamMembers[0]}</b>
+              <p className="role">{c.founder.role}</p>
+              <p className="lead">{team.does[0]}</p>
+              <p className="skills">{t.team[0].skills.join(" · ")}</p>
+            </div>
           </div>
-          <div className="team" data-stagger>
-            {teamMembers.map((m, i) => (
-              <figure className="member" key={m.name}>
-                <img src={m.photo} alt={m.name} loading="lazy" decoding="async" />
-                <figcaption>
-                  <b>{m.name}</b>
-                  <span className="role">{i === 0 ? c.founder.role : t.team[i].role}</span>
-                  <ul>{t.team[i].skills.map((sk) => <li key={sk}>{sk}</li>)}</ul>
-                </figcaption>
-              </figure>
+          <ul className="team" data-stagger>
+            {teamMembers.slice(1).map((name, i) => (
+              <li key={name}>
+                <b>{name}</b>
+                <p className="role">{t.team[i + 1].role}</p>
+                <p>{team.does[i + 1]}</p>
+                <p className="skills">{t.team[i + 1].skills.join(" · ")}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="section light">
+        <div className="wrap">
+          <SectionHead eyebrow={team.check.eyebrow} title={team.check.title} />
+          <div className="check-us" data-stagger>
+            {team.check.items.map((x, i) => (
+              <Link to={CHECKS[i]} key={x.t}><h3 className="h3">{x.t}</h3><p>{x.b}</p><Arrow /></Link>
             ))}
           </div>
         </div>
       </section>
-      <section className="section tight">
+      <section className="section tight" id="credentials">
         <div className="wrap">
           <div className="split" style={{ marginBottom: 48 }}>
             <span className="eyebrow">{t.certsEyebrow}</span>
@@ -341,17 +362,22 @@ export function About() {
             <span className="eyebrow">{t.fieldEyebrow}</span>
             <h2 className="h2" data-split>{t.fieldTitle}</h2>
           </div>
-          <div className="field-grid" data-stagger>
-            {fieldPhotos.map((src, i) => (
-              <figure key={src}>
-                <img src={src} alt={t.field[i]} loading="lazy" decoding="async" />
-                <figcaption>
-                  <span className="fg-k">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{t.field[i]}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {fieldEvents.map((ev, e) => {
+            const first = 1 + fieldEvents.slice(0, e).reduce((n, x) => n + x.photos.length, 0);
+            return (
+              <div className="field-event" key={ev.name}>
+                <h3 className="h3">{ev.name}</h3>
+                <div className="field-grid" data-stagger>
+                  {ev.photos.map((p, i) => (
+                    <figure key={p}>
+                      <img src={`/images/field/${p}.webp`} alt={t.field[first + i]} loading="lazy" decoding="async" />
+                      <figcaption>{t.field[first + i]}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
       <section className="section light">
