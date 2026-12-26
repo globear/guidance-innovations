@@ -3,12 +3,14 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { brand, contact } from "../content";
 import { LANGS, useLang } from "../i18n";
 import LangPicker from "./LangPicker";
+import { siteContent } from "../site";
 import { gsap, lenis, reducedMotion, usePageMotion } from "../motion";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
   const { lang, c, chosen, openPicker } = useLang();
   const t = c.ui;
+  const site = siteContent(lang);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const curtain = useRef<HTMLDivElement>(null);
@@ -16,7 +18,8 @@ export default function Layout() {
 
   const links = [
     { to: "/business", label: t.nav.business },
-    { to: "/leaders", label: t.nav.leaders },
+    { to: "/system", label: site.nav.system },
+    { to: "/data-assessment", label: site.nav.assessment },
     { to: "/industries/factories", label: t.nav.industries, match: "/industries" },
     { to: "/how-we-work", label: t.nav.how },
     { to: "/security", label: t.nav.security },
@@ -102,6 +105,8 @@ export default function Layout() {
               <ul>
                 <li><Link to="/business">{t.footer.forBusiness}</Link></li>
                 <li><Link to="/leaders">{t.footer.forLeaders}</Link></li>
+                <li><Link to="/system">{site.nav.system}</Link></li>
+                <li><Link to="/data-assessment">{site.nav.assessment}</Link></li>
                 <li><Link to="/how-we-work">{t.footer.howWeWork}</Link></li>
                 <li><Link to="/security">{t.footer.securityPdpa}</Link></li>
               </ul>

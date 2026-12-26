@@ -1,6 +1,6 @@
-# Guidance Innovation: design system
+# Guidance Innovations: design system
 
-This file is the source of truth for how Guidance Innovation pages and apps look, move and read.
+This file is the source of truth for how Guidance Innovations pages and apps look, move and read.
 Any new module page, landing page or application should follow it. Every value below is taken
 from the live site (`src/styles.css`, `src/motion.ts`, `index.html`). If you change a value in the
 code, change it here too.
@@ -205,15 +205,15 @@ before it. Every section starts with one, top-left of a `.split`.
 - Always end a call to action with the `<Arrow />` component (→).
 
 ### Navigation
-Fixed 68px bar. Transparent at top; after scrolling, `rgba(10,10,11,.78)` with a 14px backdrop blur
+Fixed 68px bar. Transparent at top; after scrolling, `rgba(10,10,11,.92)` with a 14px backdrop blur
 and a bottom hairline. Links are mono 12px uppercase `--muted`; the active link is `--fg` with a 1px
 orange underline 6px below. Right side: language switch (globe icon + code), then the primary
 "Book consultation" button.
 
 ### Page header (`PageHead`)
-Eyebrow (scramble reveal) → `.h1.page-title` (split reveal) → `.lead`. With a photo: the image at
+Eyebrow → `.h1.page-title` (split reveal) → `.lead`. With a photo: the image at
 70% opacity under a left-to-right and bottom shade that ends in `--ink`. It also sets the tab title
-(`<page name> | Guidance Innovation`).
+(`<page name> | Guidance Innovations`).
 
 ### Section header
 ```
@@ -263,6 +263,28 @@ Mono orange time, h3, muted text. `.timeline.compact` for narrow columns.
 - Line charts draw in on first view (`stroke-dashoffset` animation).
 - Always label sample numbers as sample/illustrative.
 
+### System model (`SystemStage`)
+The 3D drawing of what we build: your systems → connectors → shared map → AI agent → approval, with
+the write-back and learning paths. Code in `src/system/` (three.js, loaded only when it is about to
+be seen).
+- **Look:** hairline wireframe on `--ink`, orange only for the item being followed. No textures, no
+  lighting effects, no perspective tricks. Labels are HTML, mono, in the visitor's language.
+- **Views:** 0–6 are the seven story steps, 7 (`OVERVIEW`) shows everything. Change the camera by
+  passing `view`; don't build a second scene.
+- **Where:** home hero (≥ 1000px; tablets get the network drawing, phones the photo), the home story,
+  `/system` and `/data-assessment`.
+- **Rules:** it draws only while on screen, renders one still frame with reduced motion, and falls
+  back to a flat SVG without WebGL. Its text must also exist on the page as normal text.
+
+### Comparison (`.vs`), workflow (`.flowline`), trust steps (`.ladder`)
+Two-column comparison with our side ruled in orange; six numbered cells for one workflow (starts
+when, reads, prepares, approves, writes back, measures); three rising steps from Shadow to Automatic.
+All in `src/components/Sections.tsx` and `src/pages/System.tsx`.
+
+### Proof rows (`.proof`)
+Case studies as before → after rows, with the line "Client name withheld · figures are illustrative"
+under the heading.
+
 ### Devices (mock-ups)
 - **Phone** (`.phone`): 28px radius, `#0f1011`, header with an orange "G" avatar, bubbles that
   arrive one by one with a typing indicator. Outgoing bubbles are orange with ink text.
@@ -284,7 +306,7 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
 - Inline SVG only, drawn with strokes: `fill: none; stroke: currentColor` (or `--accent`),
   `stroke-width` 1.1–1.4, round joins. Sizes 12–18px.
 - Arrows are the `<Arrow />` component (text →), not an icon font.
-- No emoji in the UI. Simple text glyphs are fine where already used: ▶ play, + FAQ, ✕ marquee
+- No emoji in the UI. Simple text glyphs are fine where already used: ▶ play, + FAQ, · marquee
   separator, ✓ success.
 
 ---
@@ -296,8 +318,8 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
   needed.
 - Photos always sit under a dark shade so text stays readable: hero/page header at 55–70% opacity
   with `rgba(10,10,11,…)` gradients; industry cards at 50% (70% on hover, slow 1.04 zoom).
-- No illustrations, no 3D renders, no AI-generated people. Diagrams are drawn in SVG with the
-  tokens above.
+- No illustrations, no glossy 3D renders, no AI-generated people. Diagrams are drawn in SVG with
+  the tokens above. The one 3D piece is the system model (§6), drawn as a line drawing.
 - Team photos: square, slight desaturation (`grayscale(.15)`) that lifts on hover.
 
 ---
@@ -314,10 +336,9 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
 
 | Attribute | Effect |
 |---|---|
-| `data-split` | Headline splits into words that rise from a mask (1.1s, `power4.out`, .04s stagger). `data-split="now"` runs on load. |
+| `data-split` | Headline words settle into place one after another. They start readable (never invisible), so a slow device still shows the text. `data-split="now"` runs on load. |
 | `data-fade` | Fades up 40px (1.1s, `power3.out`). Optional number = delay. |
 | `data-stagger` | Children fade up 50px one after another (1s, .1s stagger). Use on lists and grids. |
-| `data-scramble` | Text decodes from random characters. Eyebrows in page headers only. |
 | `data-count` | Number counts up (1.8s). |
 | `data-bar` | Bar grows to the given % (1.6s). |
 | `data-draw` | SVG path draws itself (2s). |
@@ -345,7 +366,7 @@ state instead. Check this for every new animated component.
 
 ## 10. Writing
 
-- **Voice:** "we" (Guidance Innovation) talking to "you" (the owner or leader). Short sentences.
+- **Voice:** "we" (Guidance Innovations) talking to "you" (the owner or leader). Short sentences.
   No jargon a business owner wouldn't use; explain technical names once ("Obsidian vault: plain
   notes on your own private server").
 - **Promise, then proof:** say what changes for them, then show a number, a step or an example.
@@ -355,9 +376,9 @@ state instead. Check this for every new animated component.
   or agreed without your OK.").
 - **Formatting:** sentence case; full stops on headings; middle dot `·` to separate short items in
   labels ("WhatsApp · LINE · Telegram"); no exclamation marks.
-- **Names:** "Guidance Innovation" in copy; "Guidance Innovation Co., Ltd." for the legal entity
+- **Names:** "Guidance Innovations" in copy; "Guidance Innovations Co., Ltd." for the legal entity
   (footer, homepage registration line, legal pages); "Guardian Care" for the monthly support plan;
-  "Guardian Inno Interface" for the analysis tool.
+  "Guidance Nexus" for the assessment tool.
 - **Contact (use these exact values from `src/content.ts`):** info@guidanceinnovations.tech ·
   WhatsApp +66 98 486 2094 · guidanceinnovations.tech.
 
@@ -368,7 +389,7 @@ state instead. Check this for every new animated component.
 The site ships in six languages: English (source), Thai, Simplified Chinese, Traditional Chinese,
 Malay, Vietnamese.
 
-- All visible text lives in content files (`content*.ts`, `src/locales/*.ts`, `agent.ts`,
+- All visible text lives in content files (`content*.ts`, `src/site.ts`, `src/locales/*.ts`, `agent.ts`,
   `journey.ts`, `legal.ts`), never hard-coded in components. Add every new string in all six.
 - Chinese uses the formal 您.
 - Thai keeps established English terms where the Thai copy already does ("AI Agent",
@@ -416,3 +437,5 @@ Malay, Vietnamese.
 6. All text in the content files, in six languages.
 7. No sideways scroll at 375px; layout checked at ≤900px and ≥1024px; Thai and Vietnamese checked.
 8. Tab title set (via `PageHead` or `useTitle`), no console errors, links go to real routes.
+9. New route: add it to `src/App.tsx` and to `routes` in `src/prerender.tsx`, so `npm run build` writes
+   its HTML file and sitemap entry.

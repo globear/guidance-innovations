@@ -3,19 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guidance Innovation | AI Forward-Deployed Engineering</title>
-    <meta name="description" content="We embed with your team, connect your operations data, and build private AI systems that help owners see clearly and decide faster." />
+    <title>Guidance Innovations | AI that works on top of your ERP</title>
+    <meta name="description" content="We embed engineers who connect your ERP, Excel and LINE and switch on AI that does one workflow end to end. Your team approves every action. Nothing is replaced." />
     <meta name="theme-color" content="#0a0a0b" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Guidance Innovation" />
-    <meta property="og:title" content="Guidance Innovation | AI Forward-Deployed Engineering" />
-    <meta property="og:description" content="We embed with your team, connect your operations data, and build private AI systems that help owners see clearly and decide faster." />
+    <meta property="og:site_name" content="Guidance Innovations" />
+    <meta property="og:title" content="Guidance Innovations | AI that works on top of your ERP" />
+    <meta property="og:description" content="We embed engineers who connect your ERP, Excel and LINE and switch on AI that does one workflow end to end. Your team approves every action. Nothing is replaced." />
     <!-- Live address (guidanceinnovations.tech). If the domain changes, update og:url and og:image. -->
     <meta property="og:url" content="https://guidanceinnovations.tech/" />
     <meta property="og:image" content="https://guidanceinnovations.tech/og-share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Pages are pre-rendered in English. Hide them for visitors who will get another language (see main.tsx). -->
+    <script>
+      (function () {
+        var h = document.documentElement, l;
+        try { l = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch (e) {}
+        if (/^(th|zh|ms|vi)/i.test(l || navigator.language || "")) {
+          h.classList.add("other-lang");
+          setTimeout(function () { h.classList.remove("other-lang"); }, 4000);
+        }
+      })();
+    </script>
+    <style>.other-lang #root { visibility: hidden; }</style>
     <link rel="icon" href="/logo.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

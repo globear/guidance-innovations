@@ -15,7 +15,10 @@ export function Photo({ name, className, eager }: { name: string; className?: st
 }
 
 /** Sets the browser-tab title; pages call it with their own translated name. */
+/** The title of the page being pre-rendered (effects don't run there). */
+export const pageTitle = { now: "" };
 export function useTitle(title: string) {
+  pageTitle.now = title.replace(/&/g, "&amp;");
   useEffect(() => { document.title = title; }, [title]);
 }
 
@@ -25,7 +28,7 @@ export function PageHead({ eyebrow, title, lead, photo, tab }: { eyebrow: string
     <section className={`page-head ${photo ? "has-photo" : ""}`}>
       {photo ? <><Photo name={photo} className="page-head-photo" eager /><div className="page-head-shade" /></> : <div className="grid-bg" />}
       <div className="wrap">
-        <span className="eyebrow" data-scramble>{eyebrow}</span>
+        <span className="eyebrow">{eyebrow}</span>
         <h1 className="h1 page-title" style={{ marginTop: 28 }} data-split="now">{title}</h1>
         {lead && <p className="lead" data-fade="0.5">{lead}</p>}
       </div>
@@ -53,7 +56,7 @@ export function MiniDash({ labels, seed = 1 }: { labels: string[]; seed?: number
   );
 }
 
-/** Pinned scroll story: the screen holds while the five method steps play out. */
+/** Pinned scroll story: the screen holds while the method steps play out. */
 export function MethodPinned() {
   const { c } = useLang();
   const method = c.method;
@@ -82,7 +85,7 @@ export function MethodPinned() {
       <div className="method">
         <div>
           <span className="eyebrow">{c.ui.method.eyebrow}</span>
-          <h2 className="h2" style={{ margin: "24px 0 40px" }}>{c.ui.method.title}</h2>
+          <h2 className="h2">{c.ui.method.title}</h2>
           <ol className="method-list">
             {method.map((m, i) => (
               <li key={m.k} className={i === active ? "on" : ""} onClick={() => setActive(i)}>
@@ -93,7 +96,7 @@ export function MethodPinned() {
         </div>
         <div className="method-detail">
           <div>
-            <span className="mono accent">{c.ui.method.step} {step.k} / 05</span>
+            <span className="mono accent">{c.ui.method.step} {step.k} / {method[method.length - 1].k}</span>
             <h3 className="h2" style={{ marginTop: 16 }} key={step.name}>{step.name}</h3>
           </div>
           <MethodViz step={active} />
@@ -107,7 +110,7 @@ export function MethodPinned() {
   );
 }
 
-/** A small diagram that rebuilds itself per step: scattered → linked → structured → decided → guarded. */
+/** A small diagram that rebuilds itself per step: scattered → one spot chosen → linked → one workflow live → learning → more workflows. */
 function MethodViz({ step }: { step: number }) {
   const ref = useRef<SVGSVGElement>(null);
   const nodes = Array.from({ length: 12 }, (_, i) => {
@@ -115,14 +118,14 @@ function MethodViz({ step }: { step: number }) {
     const grid = { x: 60 + (i % 4) * 110, y: 30 + Math.floor(i / 4) * 50 };
     return { scattered, grid };
   });
-  const pos = (i: number) => (step === 0 ? nodes[i].scattered : nodes[i].grid);
+  const pos = (i: number) => (step <= 1 ? nodes[i].scattered : nodes[i].grid);
   useEffect(() => {
     if (!ref.current || reducedMotion()) return;
     gsap.fromTo(ref.current.querySelectorAll(".mv"), { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.03 });
   }, [step]);
   return (
     <svg ref={ref} viewBox="0 0 480 160" className="method-viz" aria-hidden>
-      {step >= 1 && nodes.map((_, i) => i % 4 !== 3 && (
+      {step >= 2 && nodes.map((_, i) => i % 4 !== 3 && (
         <line key={`h${i}`} className="mv" x1={pos(i).x} y1={pos(i).y} x2={pos(i + 1).x} y2={pos(i + 1).y} stroke="currentColor" strokeOpacity=".25" />
       ))}
       {step >= 2 && nodes.slice(0, 8).map((_, i) => (
@@ -130,14 +133,14 @@ function MethodViz({ step }: { step: number }) {
       ))}
       {nodes.map((_, i) => {
         const p = pos(i);
-        const hot = step >= 3 && (i === 5 || i === 10);
+        const hot = (step === 1 && i === 5) || (step >= 3 && (i === 5 || i === 6)) || (step >= 5 && (i === 1 || i === 2 || i === 9 || i === 10));
         return (
           <rect key={i} x={p.x - 5} y={p.y - 5} width="10" height="10"
             style={{ transition: "x .8s cubic-bezier(.7,0,.2,1), y .8s cubic-bezier(.7,0,.2,1)" }}
             fill={hot ? "var(--accent)" : "none"} stroke={hot ? "var(--accent)" : "currentColor"} strokeOpacity={hot ? 1 : 0.6} />
         );
       })}
-      {step >= 4 && <rect className="mv" x="30" y="8" width="440" height="144" fill="none" stroke="var(--accent)" strokeDasharray="4 6" />}
+      {step >= 4 && <path className="mv" d="M280 68 C280 40 170 40 170 68" fill="none" stroke="var(--accent)" strokeDasharray="4 6" />}
     </svg>
   );
 }

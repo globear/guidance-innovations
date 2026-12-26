@@ -16,8 +16,9 @@ const forceMotion = (() => {
 })();
 if (forceMotion) document.documentElement.classList.add("force-motion");
 
+// While pages are pre-rendered there is no window: report "reduced" so the HTML holds every final state.
 export const reducedMotion = () =>
-  !forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window === "undefined" ? true : !forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export let lenis: Lenis | null = null;
 
@@ -38,7 +39,7 @@ function words(text: string, lang: string): string[] {
   return text.split(/(\s+)/);
 }
 
-/** Wrap every word of an element in a masked span so it can rise into view. */
+/** Wrap every word of an element in a span so the words can settle one after another. */
 function splitWords(el: HTMLElement, lang: string) {
   if (el.dataset.splitDone) return;
   el.dataset.splitDone = "1";
@@ -68,27 +69,6 @@ function splitWords(el: HTMLElement, lang: string) {
   walk(el);
 }
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-#";
-export function scramble(el: HTMLElement, duration = 0.9) {
-  const final = el.dataset.text || el.textContent || "";
-  el.dataset.text = final;
-  const obj = { p: 0 };
-  return gsap.to(obj, {
-    p: 1,
-    duration,
-    ease: "none",
-    onUpdate: () => {
-      const n = Math.floor(obj.p * final.length);
-      el.textContent =
-        final.slice(0, n) +
-        final
-          .slice(n)
-          .replace(/[^\s]/g, () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
-    },
-    onComplete: () => { el.textContent = final; },
-  });
-}
-
 /** Scans the current page for data-* motion hooks and wires them to ScrollTrigger. */
 export function usePageMotion(key: string, lang: string) {
   useLayoutEffect(() => {
@@ -98,12 +78,13 @@ export function usePageMotion(key: string, lang: string) {
         splitWords(el, lang);
         const words = el.querySelectorAll(".line-mask > span");
         const immediate = el.dataset.split === "now";
+        // Headlines move from readable to sharp. They never start hidden or cut off.
         gsap.from(words, {
-          yPercent: 110,
-          duration: 1.1,
-          ease: "power4.out",
-          stagger: 0.04,
-          delay: immediate ? 0.25 : 0,
+          yPercent: 14,
+          opacity: 0.35,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.035,
           scrollTrigger: immediate ? undefined : { trigger: el, start: "top 88%" },
         });
       });
@@ -112,7 +93,7 @@ export function usePageMotion(key: string, lang: string) {
         // Anything already on the first screen plays right away instead of waiting for a scroll.
         const onFirstScreen = el.getBoundingClientRect().top < window.innerHeight;
         gsap.from(el, {
-          y: 40, autoAlpha: 0, duration: 1.1, ease: "power3.out",
+          y: 24, opacity: 0.25, duration: 0.9, ease: "power3.out",
           delay: Number(el.dataset.fade) || 0,
           scrollTrigger: onFirstScreen ? undefined : { trigger: el, start: "top 90%" },
         });
@@ -120,13 +101,9 @@ export function usePageMotion(key: string, lang: string) {
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((el) => {
         gsap.from(el.children, {
-          y: 50, autoAlpha: 0, duration: 1, ease: "power3.out", stagger: 0.1,
+          y: 28, opacity: 0.25, duration: 0.9, ease: "power3.out", stagger: 0.07,
           scrollTrigger: { trigger: el, start: "top 85%" },
         });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-scramble]").forEach((el) => {
-        ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => scramble(el) });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {

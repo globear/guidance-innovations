@@ -226,10 +226,10 @@ const Proposal = memo(function Proposal({ t, on }: { t: JourneyText; on: boolean
             <span className="k">01</span><b>{p.freeTitle}</b><span className="note">{p.freeNote}</span><strong>{p.free}</strong>
           </div>
           <div className={`jy-price ${rows >= 2 ? "in" : ""}`}>
-            <span className="k">02</span><b>{p.buildTitle}</b><span className="note">{p.buildNote}</span><strong className="jy-blur" aria-label="price withheld">฿000,000</strong>
+            <span className="k">02</span><b>{p.buildTitle}</b><span className="note">{p.buildNote}</span><strong>{p.agreed}</strong>
           </div>
           <div className={`jy-price ${rows >= 3 ? "in" : ""}`}>
-            <span className="k">03</span><b>{p.careTitle}</b><span className="note">{p.careNote}</span><strong><span className="jy-blur" aria-label="price withheld">฿00,000</span><small>{p.perMonth}</small></strong>
+            <span className="k">03</span><b>{p.careTitle}</b><span className="note">{p.careNote}</span><strong>{p.agreed}</strong>
           </div>
         </div>
         <div className={`jy-terms ${rows >= 4 ? "in" : ""}`}>

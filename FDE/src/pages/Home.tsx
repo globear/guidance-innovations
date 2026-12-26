@@ -1,18 +1,32 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import NetworkCanvas from "../components/NetworkCanvas";
-import { Arrow, ChatDemo, CTA, Founder, IndustriesScroll, MethodPinned, SecurityTeaser, useTitle } from "../components/Blocks";
+import { Arrow, ChatDemo, CTA, Founder, IndustriesScroll, SecurityTeaser, useTitle } from "../components/Blocks";
+import { AssessSection, Contrast, LearnLoop, MethodLine, Proof, SystemStory, Ways } from "../components/Sections";
+import SystemStage from "../system/SystemStage";
+import { OVERVIEW } from "../system/views";
 import { Faq } from "./Pages";
 import { brand, photos } from "../content";
 import { useLang } from "../i18n";
+
+/** Hero visual by width: the 3D model beside the headline, the lighter drawing on tablets, only the photo on phones. */
+function useMinWidth(px: number) {
+  const query = `(min-width: ${px}px)`;
+  const [on, setOn] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const change = () => setOn(m.matches);
+    m.addEventListener("change", change);
+    return () => m.removeEventListener("change", change);
+  }, [query]);
+  return on;
+}
 
 export default function Home() {
   const { c } = useLang();
   const t = c.ui;
   useTitle(c.meta.title);
-  const paths = [
-    { to: "/business", ...t.paths.business },
-    { to: "/leaders", ...t.paths.leaders },
-  ];
+  const wide = useMinWidth(1000), tablet = useMinWidth(700);
   return (
     <>
       <section className="hero">
@@ -20,24 +34,26 @@ export default function Home() {
           <source media="(max-width: 759px)" srcSet={`/images/${photos.heroMobile}.webp`} />
           <img src={`/images/${photos.hero}.webp`} srcSet={`/images/${photos.hero}-1280.webp 1280w, /images/${photos.hero}.webp 2560w`} sizes="100vw" alt="" />
         </picture>
-        <NetworkCanvas coreLabel={t.hero.core} />
+        {tablet && !wide && <NetworkCanvas coreLabel={t.hero.core} />}
         <div className="hero-shade" />
+        {wide && <div className="hero-model"><SystemStage view={OVERVIEW} /></div>}
         <div className="hero-status">
           <span><span className="dot-live" />{t.hero.status1}</span>
           <span>{t.hero.status2}</span>
         </div>
         <div className="wrap">
-          <h1 className="h-display hero-title" data-split="now">{t.hero.title}</h1>
+          <h1 className="h1 hero-title" data-split="now">{t.hero.title}</h1>
           <div className="hero-meta">
             <p className="lead" data-fade="0.6">{t.hero.lead}</p>
             <div className="hero-actions" data-fade="0.8">
               <Link to="/consultation" className="btn primary">{t.hero.book} <Arrow /></Link>
-              <Link to="/how-we-work" className="btn">{t.hero.how}</Link>
+              <Link to="/data-assessment" className="btn">{t.hero.assess}</Link>
             </div>
           </div>
           <p className="hero-legal" data-fade="1">
             <svg viewBox="0 0 16 16" aria-hidden><path d="M8 1.5 13.5 4v4c0 3.2-2.3 5.6-5.5 6.5C4.8 13.6 2.5 11.2 2.5 8V4L8 1.5Z" /><path d="m5.6 8.1 1.7 1.7 3.2-3.4" /></svg>
             <b>{brand.legal}</b><span>{t.hero.registered}</span>
+            {t.hero.trust.map((x) => <span key={x} className="hero-trust">{x}</span>)}
           </p>
         </div>
       </section>
@@ -63,34 +79,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Two paths */}
-      <section className="section tight">
-        <div className="wrap">
-          <div className="paths" data-stagger>
-            {paths.map((p) => (
-              <Link to={p.to} className="path" key={p.to}>
-                <div>
-                  <span className="num">{p.num}</span>
-                  <h3 className="h2" style={{ marginTop: 24 }}>{p.title}</h3>
-                  <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-                </div>
-                <div className="go"><span>{p.foot}</span><span className="arrow">→</span></div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <Contrast />
+      <SystemStory />
       <IndustriesScroll />
-
-      <section className="light" style={{ padding: "40px 0" }}>
-        <MethodPinned />
-      </section>
-
+      <AssessSection />
       <Founder more />
+      <MethodLine />
+      <Proof />
+      <LearnLoop />
 
       {/* Demo */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap split">
           <div>
             <span className="eyebrow">{t.demo.eyebrow}</span>
@@ -109,7 +108,8 @@ export default function Home() {
 
       <SecurityTeaser />
 
-      <Faq light={false} />
+      <Ways />
+      <Faq />
       <CTA />
     </>
   );

@@ -49,7 +49,7 @@ export type JourneyText = {
     pricingTitle: string;
     freeTitle: string; freeNote: string; free: string;
     buildTitle: string; buildNote: string;
-    careTitle: string; careNote: string; perMonth: string;
+    careTitle: string; careNote: string; agreed: string;
     deposit: string; golive: string; goliveV: string;
   };
 };
@@ -89,7 +89,7 @@ const en: JourneyText = {
   title: "Four simple steps.",
   lead: "Here is what working with us looks like before you commit to anything, shown with a sample logistics company. Scroll, or pick a step.",
   label: "Sample client · name withheld · figures modelled on a typical Thai fleet",
-  artifacts: ["A confirmed time, within one business day", "A map of how your operation runs today", "A free first-impression report on your own data", "A fixed scope, a timeline and clear pricing"],
+  artifacts: ["A confirmed time, within one business day", "A map of how your operation runs today", "A first-impression report on your own data", "A clear scope, a timeline and a price you approve"],
   book: {
     request: "New consultation request",
     company: "Company", industry: "Industry", industryV: "Logistics",
@@ -173,16 +173,16 @@ const en: JourneyText = {
     method: "Method: 13 weeks of the client's own data. Diesel at ฿41.44 per litre (PTT, Sep 2026) and 5 km per litre for 6-wheel trucks.",
   },
   proposal: {
-    title: "Proposal", scope: "Fixed scope · 6 weeks",
+    title: "Proposal", scope: "One workflow · 6 weeks",
     phasesTitle: "Timeline",
     phases: ["Discovery on site", "Connect GPS, fuel, dispatch, LINE", "Dispatch board and loading schedule", "Route and backhaul planner", "Address check and proof-to-invoice", "Training, go-live, 07:00 brief"],
     inputs: "Data in", inputItems: ["GPS", "Fuel cards", "Dispatch Excel", "LINE groups", "Accounting"],
     outputs: "Modules out", outputItems: ["Dispatch board", "Route planner", "Address check", "Proof-to-invoice", "07:00 LINE brief"],
     pricingTitle: "Pricing",
-    freeTitle: "Data analysis and report", freeNote: "Step 03, already delivered", free: "Free",
-    buildTitle: "Development and integration", buildNote: "One-time · fixed price for the scope above",
-    careTitle: "Guardian Care", careNote: "Monitoring, support and improvements", perMonth: "/ month",
-    deposit: "50% deposit upfront", golive: "Go-live", goliveV: "Week 6",
+    freeTitle: "Data analysis and report", freeNote: "Step 03, already delivered", free: "Done",
+    buildTitle: "Development and integration", buildNote: "Priced once the scope is clear",
+    careTitle: "Guardian Care", careNote: "Monitoring, support and improvements", agreed: "Scoped with you",
+    deposit: "Nothing starts until you approve the scope", golive: "Go-live", goliveV: "Week 6",
   },
 };
 

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { Arrow, CTA, Founder, MethodPinned, MiniDash, PageHead, SecurityTeaser, TutorialVideo } from "../components/Blocks";
+import { Arrow, CTA, Founder, MethodPinned, MiniDash, PageHead, TutorialVideo } from "../components/Blocks";
 import DataFlow from "../components/DataFlow";
 import { AgentBuild, AgentDay, LeaderMap, SecondBrain } from "../components/AgentStack";
 import Select from "../components/Select";
@@ -11,11 +11,14 @@ import { brand, certificates, contact, en, fieldPhotos, photos, teamMembers } fr
 import { sendBooking, summary, type Booking } from "../booking";
 import { useLang } from "../i18n";
 import { lenis } from "../motion";
+import { Bootcamp, Modes, SectionHead, useSite, WorkflowBlock } from "../components/Sections";
+import { Ladder } from "./System";
 import { legalContent } from "../legal";
 
 export function Business() {
   const { c } = useLang();
   const t = c.ui.business;
+  const site = useSite();
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} photo={photos.business} />
@@ -44,7 +47,12 @@ export function Business() {
         </div>
       </section>
       <Engagement />
-      <SecurityTeaser />
+      <section className="section light">
+        <div className="wrap">
+          <SectionHead eyebrow={site.leaders.addon} title={c.ui.leaders.title} lead={c.ui.leaders.lead} />
+          <Link to="/leaders" className="btn">{c.ui.nav.leaders} <Arrow /></Link>
+        </div>
+      </section>
       <Faq light={false} />
       <CTA />
     </>
@@ -75,9 +83,18 @@ function Engagement() {
 export function Leaders() {
   const { c } = useLang();
   const t = c.ui.leaders;
+  const site = useSite().leaders;
   return (
     <>
-      <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} photo={photos.leaders} />
+      <PageHead eyebrow={t.eyebrow} title={site.title} photo={photos.leaders} />
+      <section className="section tight">
+        <div className="wrap">
+          <div className="cols-3" data-stagger>{site.items.map((x, i) => <div className="cell" key={x.t}><span className="k">0{i + 1}</span><h3 className="h3">{x.t}</h3><p>{x.b}</p></div>)}</div>
+        </div>
+      </section>
+      <section className="section light">
+        <div className="wrap"><SectionHead eyebrow={site.addon} title={t.title} lead={t.lead} /></div>
+      </section>
       <LeaderMap />
       <AgentDay />
       <SecondBrain />
@@ -90,6 +107,7 @@ export function Leaders() {
 export function IndustryPage() {
   const { c, lang } = useLang();
   const t = c.ui.industry;
+  const site = useSite();
   const { slug } = useParams();
   const idx = c.industries.findIndex((i) => i.slug === slug);
   if (idx < 0) return <Navigate to="/" replace />;
@@ -116,7 +134,8 @@ export function IndustryPage() {
           </div>
         </div>
       </section>
-      <section className="section light">
+      <WorkflowBlock slug={ind.slug} />
+      <section className="section">
         <div className="wrap">
           <div className="split" style={{ marginBottom: 64 }}>
             <span className="eyebrow">{t.build}</span>
@@ -152,6 +171,8 @@ export function HowWeWork() {
       <section style={{ padding: "40px 0" }}><MethodPinned /></section>
       <Journey />
       <TutorialVideo />
+      <Ladder />
+      <Bootcamp />
       <section className="section light">
         <div className="wrap">
           <div className="cols-3" data-stagger>
@@ -170,6 +191,7 @@ export function HowWeWork() {
 export function Security() {
   const { c } = useLang();
   const t = c.ui.security;
+  const site = useSite();
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
@@ -188,19 +210,7 @@ export function Security() {
             <span className="eyebrow">{t.modesEyebrow}</span>
             <h2 className="h2" data-split>{t.modesTitle}</h2>
           </div>
-          <div className="modes" data-stagger>
-            {c.deploymentModes.map((m) => (
-              <div className={`mode ${m.tag ? "rec" : ""}`} key={m.name}>
-                {m.tag && <span className="tag">{m.tag}</span>}
-                <h3 className="h2" style={{ fontSize: 40 }}>{m.name}</h3>
-                <dl>
-                  <div><dt>{t.dataLives}</dt><dd>{m.where}</dd></div>
-                  <div><dt>{t.aiProc}</dt><dd>{m.ai}</dd></div>
-                  <div><dt>{t.bestFor}</dt><dd>{m.fit}</dd></div>
-                </dl>
-              </div>
-            ))}
-          </div>
+          <Modes />
         </div>
       </section>
       <section className="section light">
@@ -216,6 +226,13 @@ export function Security() {
         <div className="wrap split">
           <span className="eyebrow">{t.pdpaEyebrow}</span>
           <p className="lead" style={{ maxWidth: 760 }} data-fade>{t.pdpaText}</p>
+        </div>
+        <div className="wrap split assess-data">
+          <span className="eyebrow">{site.nav.assessment}</span>
+          <div>
+            <p className="lead" style={{ maxWidth: 760 }}>{site.assessPage.ai.lead} {site.assessPage.data.text}</p>
+            <Link to="/data-assessment" className="btn" style={{ marginTop: 28 }}>{site.assess.more} <Arrow /></Link>
+          </div>
         </div>
       </section>
       <CTA />
@@ -365,7 +382,7 @@ export function Consultation() {
   const [params] = useSearchParams();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [draft, setDraft] = useState<Booking | null>(null);
-  const preInterest = params.get("for") === "leaders" ? "1" : "0";
+  const preInterest = ({ assessment: "0", leaders: "2" } as Record<string, string>)[params.get("for") ?? ""] ?? "1";
   const preIndustry = c.industries.some((i) => i.slug === params.get("industry")) ? params.get("industry")! : c.industries[0].slug;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

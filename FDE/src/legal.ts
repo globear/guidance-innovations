@@ -10,7 +10,7 @@ const en: LegalText = {
   contactLine: "Questions about this page: info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "Privacy policy",
-    lead: "Guidance Innovation Co., Ltd. (\"we\") is a company registered in Thailand. This policy explains how we handle personal data you share through this website, in line with Thailand's Personal Data Protection Act B.E. 2562 (2019) (PDPA).",
+    lead: "Guidance Innovations Co., Ltd. (\"we\") is a company registered in Thailand. This policy explains how we handle personal data you share through this website, in line with Thailand's Personal Data Protection Act B.E. 2562 (2019) (PDPA).",
     sections: [
       { h: "1. What we collect", p: [
         "When you book a consultation: your name, company, email, phone number or LINE ID, what you are interested in, your industry, what you tell us about your business and the area you want to improve, and the language you used on the site.",
@@ -45,7 +45,7 @@ const en: LegalText = {
   },
   terms: {
     title: "Terms of use",
-    lead: "These terms apply to your use of this website, operated by Guidance Innovation Co., Ltd., a company registered in Thailand.",
+    lead: "These terms apply to your use of this website, operated by Guidance Innovations Co., Ltd., a company registered in Thailand.",
     sections: [
       { h: "1. Information on this site", p: [
         "Content on this site is general information about our services. Case studies and sample reports are illustrative examples: client names are withheld and figures are modelled. They are not a promise of specific results.",
@@ -54,7 +54,7 @@ const en: LegalText = {
         "The 45-minute consultation and the first-impression report are free and create no obligation. Any project is governed by a separate written agreement that sets out the scope, timeline, price and payment terms.",
       ] },
       { h: "3. Intellectual property", p: [
-        "The text, graphics, design and code of this site belong to Guidance Innovation Co., Ltd. Please do not copy or reuse them without our written permission.",
+        "The text, graphics, design and code of this site belong to Guidance Innovations Co., Ltd. Please do not copy or reuse them without our written permission.",
       ] },
       { h: "4. Acceptable use", p: [
         "Please use the booking form only for genuine enquiries. Do not send spam or malicious content, or try to interfere with the site or its security.",
@@ -80,7 +80,7 @@ const th: LegalText = {
   contactLine: "สอบถามเกี่ยวกับหน้านี้: info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "นโยบายความเป็นส่วนตัว",
-    lead: "บริษัท Guidance Innovation Co., Ltd. (\"เรา\") เป็นบริษัทจดทะเบียนในประเทศไทย นโยบายนี้อธิบายวิธีที่เราดูแลข้อมูลส่วนบุคคลที่คุณให้ผ่านเว็บไซต์นี้ ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)",
+    lead: "บริษัท Guidance Innovations Co., Ltd. (\"เรา\") เป็นบริษัทจดทะเบียนในประเทศไทย นโยบายนี้อธิบายวิธีที่เราดูแลข้อมูลส่วนบุคคลที่คุณให้ผ่านเว็บไซต์นี้ ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)",
     sections: [
       { h: "1. ข้อมูลที่เราเก็บ", p: [
         "เมื่อคุณนัดปรึกษา: ชื่อ บริษัท อีเมล เบอร์โทรหรือ LINE ID บริการที่สนใจ อุตสาหกรรม ข้อมูลเกี่ยวกับธุรกิจและด้านที่อยากปรับปรุง และภาษาที่ใช้บนเว็บไซต์",
@@ -115,7 +115,7 @@ const th: LegalText = {
   },
   terms: {
     title: "ข้อกำหนดการใช้งาน",
-    lead: "ข้อกำหนดนี้ใช้กับการใช้งานเว็บไซต์นี้ ซึ่งดำเนินการโดย Guidance Innovation Co., Ltd. บริษัทจดทะเบียนในประเทศไทย",
+    lead: "ข้อกำหนดนี้ใช้กับการใช้งานเว็บไซต์นี้ ซึ่งดำเนินการโดย Guidance Innovations Co., Ltd. บริษัทจดทะเบียนในประเทศไทย",
     sections: [
       { h: "1. ข้อมูลบนเว็บไซต์", p: [
         "เนื้อหาบนเว็บไซต์เป็นข้อมูลทั่วไปเกี่ยวกับบริการของเรา กรณีศึกษาและรายงานตัวอย่างเป็นตัวอย่างประกอบ ไม่เปิดเผยชื่อลูกค้า และตัวเลขเป็นการจำลอง ไม่ใช่การรับประกันผลลัพธ์",
@@ -124,7 +124,7 @@ const th: LegalText = {
         "การปรึกษา 45 นาทีและรายงานเบื้องต้นไม่มีค่าใช้จ่ายและไม่มีข้อผูกมัด โครงการใดๆ จะอยู่ภายใต้สัญญาเป็นลายลักษณ์อักษรที่ระบุขอบเขต ไทม์ไลน์ ราคา และเงื่อนไขการชำระเงิน",
       ] },
       { h: "3. ทรัพย์สินทางปัญญา", p: [
-        "ข้อความ กราฟิก การออกแบบ และโค้ดของเว็บไซต์นี้เป็นของ Guidance Innovation Co., Ltd. กรุณาอย่าคัดลอกหรือนำไปใช้โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร",
+        "ข้อความ กราฟิก การออกแบบ และโค้ดของเว็บไซต์นี้เป็นของ Guidance Innovations Co., Ltd. กรุณาอย่าคัดลอกหรือนำไปใช้โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร",
       ] },
       { h: "4. การใช้งานที่เหมาะสม", p: [
         "กรุณาใช้แบบฟอร์มนัดปรึกษาเพื่อการติดต่อจริงเท่านั้น อย่าส่งสแปมหรือเนื้อหาที่เป็นอันตราย และอย่าพยายามรบกวนเว็บไซต์หรือระบบความปลอดภัย",
@@ -150,7 +150,7 @@ const zhHans: LegalText = {
   contactLine: "关于本页的问题：info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "隐私政策",
-    lead: "Guidance Innovation Co., Ltd.（“我们”）是在泰国注册的公司。本政策说明我们如何依照泰国《个人数据保护法》B.E. 2562（2019）（PDPA）处理您通过本网站提供的个人数据。",
+    lead: "Guidance Innovations Co., Ltd.（“我们”）是在泰国注册的公司。本政策说明我们如何依照泰国《个人数据保护法》B.E. 2562（2019）（PDPA）处理您通过本网站提供的个人数据。",
     sections: [
       { h: "1. 我们收集的信息", p: [
         "预约咨询时：您的姓名、公司、邮箱、电话或 LINE ID、感兴趣的服务、所在行业、您介绍的业务情况和想改进的环节，以及您在网站上使用的语言。",
@@ -185,7 +185,7 @@ const zhHans: LegalText = {
   },
   terms: {
     title: "使用条款",
-    lead: "本条款适用于您对本网站的使用。本网站由在泰国注册的 Guidance Innovation Co., Ltd. 运营。",
+    lead: "本条款适用于您对本网站的使用。本网站由在泰国注册的 Guidance Innovations Co., Ltd. 运营。",
     sections: [
       { h: "1. 网站信息", p: [
         "本网站内容为我们服务的一般介绍。案例和示例报告仅为说明用途：客户名称保密，数据为模拟，并不代表对具体结果的承诺。",
@@ -194,7 +194,7 @@ const zhHans: LegalText = {
         "45 分钟咨询和初步报告免费，且不构成任何义务。任何项目均以单独的书面协议为准，协议列明范围、时间表、价格和付款条款。",
       ] },
       { h: "3. 知识产权", p: [
-        "本网站的文字、图形、设计和代码归 Guidance Innovation Co., Ltd. 所有。未经书面许可，请勿复制或再使用。",
+        "本网站的文字、图形、设计和代码归 Guidance Innovations Co., Ltd. 所有。未经书面许可，请勿复制或再使用。",
       ] },
       { h: "4. 合理使用", p: [
         "请仅为真实咨询使用预约表单。请勿发送垃圾或恶意内容，或试图干扰网站及其安全。",
@@ -220,7 +220,7 @@ const zhHant: LegalText = {
   contactLine: "關於本頁的問題：info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "隱私權政策",
-    lead: "Guidance Innovation Co., Ltd.（「我們」）是在泰國註冊的公司。本政策說明我們如何依照泰國《個人資料保護法》B.E. 2562（2019）（PDPA）處理您透過本網站提供的個人資料。",
+    lead: "Guidance Innovations Co., Ltd.（「我們」）是在泰國註冊的公司。本政策說明我們如何依照泰國《個人資料保護法》B.E. 2562（2019）（PDPA）處理您透過本網站提供的個人資料。",
     sections: [
       { h: "1. 我們收集的資料", p: [
         "預約諮詢時：您的姓名、公司、電子郵件、電話或 LINE ID、感興趣的服務、所屬產業、您介紹的業務情況與想改善的環節，以及您在網站上使用的語言。",
@@ -255,7 +255,7 @@ const zhHant: LegalText = {
   },
   terms: {
     title: "使用條款",
-    lead: "本條款適用於您對本網站的使用。本網站由在泰國註冊的 Guidance Innovation Co., Ltd. 經營。",
+    lead: "本條款適用於您對本網站的使用。本網站由在泰國註冊的 Guidance Innovations Co., Ltd. 經營。",
     sections: [
       { h: "1. 網站資訊", p: [
         "本網站內容為我們服務的一般介紹。案例與示例報告僅供說明：客戶名稱保密，數據為模擬，並不代表對特定結果的承諾。",
@@ -264,7 +264,7 @@ const zhHant: LegalText = {
         "45 分鐘諮詢與初步報告免費，且不構成任何義務。任何專案均以另行簽訂的書面協議為準，協議載明範圍、時程、價格與付款條件。",
       ] },
       { h: "3. 智慧財產權", p: [
-        "本網站的文字、圖像、設計與程式碼屬於 Guidance Innovation Co., Ltd.。未經書面許可，請勿複製或再使用。",
+        "本網站的文字、圖像、設計與程式碼屬於 Guidance Innovations Co., Ltd.。未經書面許可，請勿複製或再使用。",
       ] },
       { h: "4. 合理使用", p: [
         "請僅為真實諮詢使用預約表單。請勿傳送垃圾或惡意內容，或試圖干擾網站及其安全。",
@@ -290,7 +290,7 @@ const ms: LegalText = {
   contactLine: "Soalan tentang halaman ini: info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "Dasar privasi",
-    lead: "Guidance Innovation Co., Ltd. (\"kami\") ialah syarikat berdaftar di Thailand. Dasar ini menerangkan cara kami mengendalikan data peribadi yang anda kongsi melalui laman web ini, selaras dengan Akta Perlindungan Data Peribadi Thailand B.E. 2562 (2019) (PDPA).",
+    lead: "Guidance Innovations Co., Ltd. (\"kami\") ialah syarikat berdaftar di Thailand. Dasar ini menerangkan cara kami mengendalikan data peribadi yang anda kongsi melalui laman web ini, selaras dengan Akta Perlindungan Data Peribadi Thailand B.E. 2562 (2019) (PDPA).",
     sections: [
       { h: "1. Apa yang kami kumpul", p: [
         "Semasa anda menempah konsultasi: nama, syarikat, e-mel, nombor telefon atau LINE ID, minat anda, industri, maklumat tentang perniagaan anda dan bahagian yang ingin diperbaiki, serta bahasa yang anda gunakan di laman ini.",
@@ -325,7 +325,7 @@ const ms: LegalText = {
   },
   terms: {
     title: "Terma penggunaan",
-    lead: "Terma ini terpakai untuk penggunaan laman web ini, yang dikendalikan oleh Guidance Innovation Co., Ltd., syarikat berdaftar di Thailand.",
+    lead: "Terma ini terpakai untuk penggunaan laman web ini, yang dikendalikan oleh Guidance Innovations Co., Ltd., syarikat berdaftar di Thailand.",
     sections: [
       { h: "1. Maklumat di laman ini", p: [
         "Kandungan laman ini ialah maklumat umum tentang perkhidmatan kami. Kajian kes dan laporan contoh adalah ilustrasi: nama pelanggan dirahsiakan dan angka dimodelkan. Ia bukan janji hasil tertentu.",
@@ -334,7 +334,7 @@ const ms: LegalText = {
         "Konsultasi 45 minit dan laporan tinjauan awal adalah percuma dan tidak mewujudkan sebarang kewajipan. Sebarang projek tertakluk kepada perjanjian bertulis berasingan yang menetapkan skop, garis masa, harga dan terma pembayaran.",
       ] },
       { h: "3. Harta intelek", p: [
-        "Teks, grafik, reka bentuk dan kod laman ini milik Guidance Innovation Co., Ltd. Sila jangan salin atau guna semula tanpa kebenaran bertulis kami.",
+        "Teks, grafik, reka bentuk dan kod laman ini milik Guidance Innovations Co., Ltd. Sila jangan salin atau guna semula tanpa kebenaran bertulis kami.",
       ] },
       { h: "4. Penggunaan yang wajar", p: [
         "Sila gunakan borang tempahan hanya untuk pertanyaan sebenar. Jangan hantar spam atau kandungan berniat jahat, atau cuba mengganggu laman atau keselamatannya.",
@@ -360,7 +360,7 @@ const vi: LegalText = {
   contactLine: "Câu hỏi về trang này: info@guidanceinnovations.tech · WhatsApp +66 98 486 2094",
   privacy: {
     title: "Chính sách quyền riêng tư",
-    lead: "Guidance Innovation Co., Ltd. (\"chúng tôi\") là công ty đăng ký tại Thái Lan. Chính sách này giải thích cách chúng tôi xử lý dữ liệu cá nhân bạn chia sẻ qua trang web này, theo Đạo luật Bảo vệ Dữ liệu Cá nhân của Thái Lan B.E. 2562 (2019) (PDPA).",
+    lead: "Guidance Innovations Co., Ltd. (\"chúng tôi\") là công ty đăng ký tại Thái Lan. Chính sách này giải thích cách chúng tôi xử lý dữ liệu cá nhân bạn chia sẻ qua trang web này, theo Đạo luật Bảo vệ Dữ liệu Cá nhân của Thái Lan B.E. 2562 (2019) (PDPA).",
     sections: [
       { h: "1. Dữ liệu chúng tôi thu thập", p: [
         "Khi bạn đặt lịch tư vấn: tên, công ty, email, số điện thoại hoặc LINE ID, dịch vụ quan tâm, ngành, thông tin bạn chia sẻ về doanh nghiệp và mảng muốn cải thiện, cùng ngôn ngữ bạn dùng trên trang.",
@@ -395,7 +395,7 @@ const vi: LegalText = {
   },
   terms: {
     title: "Điều khoản sử dụng",
-    lead: "Các điều khoản này áp dụng cho việc bạn sử dụng trang web do Guidance Innovation Co., Ltd., công ty đăng ký tại Thái Lan, vận hành.",
+    lead: "Các điều khoản này áp dụng cho việc bạn sử dụng trang web do Guidance Innovations Co., Ltd., công ty đăng ký tại Thái Lan, vận hành.",
     sections: [
       { h: "1. Thông tin trên trang", p: [
         "Nội dung trên trang là thông tin chung về dịch vụ của chúng tôi. Các nghiên cứu điển hình và báo cáo mẫu chỉ mang tính minh họa: tên khách hàng được giữ kín và số liệu là mô phỏng, không phải cam kết về kết quả cụ thể.",
@@ -404,7 +404,7 @@ const vi: LegalText = {
         "Buổi tư vấn 45 phút và báo cáo đánh giá ban đầu là miễn phí và không ràng buộc. Mọi dự án được điều chỉnh bởi một thỏa thuận bằng văn bản riêng, nêu rõ phạm vi, tiến độ, giá và điều khoản thanh toán.",
       ] },
       { h: "3. Sở hữu trí tuệ", p: [
-        "Văn bản, hình ảnh, thiết kế và mã nguồn của trang thuộc về Guidance Innovation Co., Ltd. Vui lòng không sao chép hoặc sử dụng lại khi chưa có sự đồng ý bằng văn bản.",
+        "Văn bản, hình ảnh, thiết kế và mã nguồn của trang thuộc về Guidance Innovations Co., Ltd. Vui lòng không sao chép hoặc sử dụng lại khi chưa có sự đồng ý bằng văn bản.",
       ] },
       { h: "4. Sử dụng hợp lý", p: [
         "Vui lòng chỉ dùng biểu mẫu đặt lịch cho các yêu cầu thật. Không gửi thư rác hay nội dung độc hại, và không cố can thiệp vào trang hoặc hệ thống bảo mật.",

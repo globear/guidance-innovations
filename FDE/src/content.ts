@@ -1,7 +1,7 @@
 // English copy. Thai lives in content.th.ts with the same shape.
 // Shared, non-translated settings are at the top.
 
-export const brand = { name: "Guidance Innovation", legal: "Guidance Innovation Co., Ltd." };
+export const brand = { name: "Guidance Innovations", legal: "Guidance Innovations Co., Ltd." };
 
 // Home video: the 1-minute Guidance Nexus overview. Thai visitors get the Thai-subtitled cut.
 // Screens up to 900px wide get the lighter 720p files and poster.
@@ -89,6 +89,7 @@ export const photos = {
     hotels: "industry-hotels",
     travel: "industry-travel",
     restaurants: "industry-restaurants",
+    importers: "industry-importers",
   } as Record<string, string>,
 };
 
@@ -102,8 +103,8 @@ export const contact = {
 
 export const en = {
   meta: {
-    title: "Guidance Innovation | AI Forward-Deployed Engineering",
-    description: "We embed with your team, connect your operations data, and build private AI systems that help owners see clearly and decide faster.",
+    title: "Guidance Innovations | AI that works on top of your ERP",
+    description: "We embed engineers who connect your ERP, Excel and LINE and switch on AI that does one workflow end to end. Your team approves every action. Nothing is replaced.",
   },
 
   founder: {
@@ -114,17 +115,18 @@ export const en = {
   },
 
   problems: [
-    { k: "01", title: "Data in ten places", body: "Excel files, LINE groups, POS, accounting, paper. Nobody sees the whole picture." },
-    { k: "02", title: "Reports arrive too late", body: "By the time the monthly report lands, the problem has already cost you money." },
-    { k: "03", title: "Decisions run on gut feel", body: "Owners spend their time chasing numbers instead of acting on them." },
+    { k: "01", title: "Data in ten places", body: "Orders live in the ERP, stock in Excel, customers on LINE, invoices in accounting. Nobody sees the whole picture." },
+    { k: "02", title: "People carry it by hand", body: "Your team copies, checks and chases all day, and one small typing mistake follows the order to the invoice." },
+    { k: "03", title: "Dashboards don't fix it", body: "They show the problem, often after it has cost you money. Someone still has to do the work." },
   ],
 
   method: [
-    { k: "01", name: "Discover", time: "Week 1", body: "We sit with your team on site. Shadow operations, interview staff, map how work and data actually flow, and find where time and money leak." },
-    { k: "02", name: "Connect", time: "Weeks 2–3", body: "We connect your existing systems: Excel, ERP, accounting, POS, GPS, LINE OA, WeChat and APIs. No rip-and-replace." },
-    { k: "03", name: "Model", time: "Weeks 3–4", body: "We structure your business into one model: orders, customers, assets, staff, stock. The system finally understands how you work." },
-    { k: "04", name: "Decide", time: "Weeks 4–6", body: "A live command view for owners, AI that answers questions in plain language, daily briefings and alerts delivered to LINE." },
-    { k: "05", name: "Guard", time: "Ongoing", body: "We stay. Monitoring, improvements and new use cases every month, so the system grows with the business." },
+    { k: "00", name: "Assess", time: "Before week 1", body: "We read your exports in Guidance Nexus and show you how your business runs, where AI pays off and what to build first." },
+    { k: "01", name: "Embed", time: "Week 1", body: "We sit with your team, watch the real work and confirm the first workflow. We write down today's numbers, so the result can be measured." },
+    { k: "02", name: "Connect", time: "Weeks 1–2", body: "We connect only the data that workflow needs: ERP, Excel, LINE, email, POS. Nothing is replaced." },
+    { k: "03", name: "Automate one workflow", time: "Weeks 2–6", body: "The AI starts doing the work. A person approves each action until it earns trust, and approved actions go back into your ERP." },
+    { k: "04", name: "Learn", time: "Every week", body: "Corrections that repeat become rules, once a manager approves them. The system gets better each week." },
+    { k: "05", name: "Expand", time: "Month 3 onward", body: "The same connected map makes the second and third workflows faster and cheaper to build." },
   ],
 
   industries: [
@@ -132,8 +134,8 @@ export const en = {
       slug: "factories",
       name: "Factories",
       forTitle: "For factories.",
-      short: "Output, downtime and stock in one live view.",
-      headline: "See the whole factory floor from one screen.",
+      short: "Spots late materials before they stop a line, and drafts the supplier message for you to approve.",
+      headline: "Know which material will be late before the line stops.",
       pains: ["Production numbers collected by hand", "Downtime discovered hours later", "Stock and orders out of sync"],
       builds: [
         { title: "Production command view", body: "Output, downtime and yield per line, updated through the day." },
@@ -146,7 +148,7 @@ export const en = {
       slug: "logistics",
       name: "Logistics",
       forTitle: "For logistics.",
-      short: "Every truck, trip and delivery, tracked and costed.",
+      short: "Flags trips that will be late, re-plans the route and prepares the LINE message to the customer.",
       headline: "Know where every delivery stands, before the customer calls.",
       pains: ["Status updates scattered across driver chats", "Late deliveries found too late", "No clear cost per trip"],
       builds: [
@@ -160,8 +162,8 @@ export const en = {
       slug: "hotels",
       name: "Hotels",
       forTitle: "For hotels.",
-      short: "Occupancy, revenue and a 24/7 multilingual guest AI.",
-      headline: "Run the hotel on numbers, and answer every guest instantly.",
+      short: "Answers guests day and night in their language, and hands real problems to your front desk.",
+      headline: "Answer every guest instantly, and free the front desk.",
       pains: ["Guest questions flood staff in three languages", "Revenue data split across channels", "Slow reaction to occupancy changes"],
       builds: [
         { title: "Guest AI desk", body: "Answers guests on LINE, WeChat and web, in Thai, English and Chinese, from your own policies." },
@@ -174,8 +176,8 @@ export const en = {
       slug: "travel",
       name: "Travel agencies",
       forTitle: "For travel agencies.",
-      short: "AI that answers inquiries and builds quotes.",
-      headline: "Turn every inquiry into a fast, accurate answer.",
+      short: "Reads every inquiry and builds a ready-to-send quote in minutes.",
+      headline: "Turn every inquiry into a quote, in minutes.",
       pains: ["Same questions answered all day", "Quotes take hours to build", "Leads lost between chats"],
       builds: [
         { title: "Inquiry AI", body: "Answers customers correctly from your packages, rules and FAQs, on LINE and WeChat." },
@@ -188,8 +190,8 @@ export const en = {
       slug: "restaurants",
       name: "Franchise restaurants",
       forTitle: "For franchise restaurants.",
-      short: "Every branch compared, every morning.",
-      headline: "Every branch, compared and explained, every morning.",
+      short: "Compares every branch each morning and gives each manager the one thing to fix today.",
+      headline: "One thing to fix today, for every branch.",
       pains: ["Branch reports arrive in different formats", "Food cost creeps up unnoticed", "No quick way to compare branches"],
       builds: [
         { title: "Branch command view", body: "Sales, traffic and food cost per branch, side by side." },
@@ -198,13 +200,27 @@ export const en = {
       ],
       metrics: ["Sales / branch", "Food cost %", "Tickets", "Avg bill"],
     },
+    {
+      slug: "importers",
+      name: "Importers & exporters",
+      forTitle: "For importers and exporters.",
+      short: "Links each product to its customs code, duty and customer, and prepares the paperwork.",
+      headline: "Every shipment's customs code, duty and paperwork, ready to check.",
+      pains: ["Customs codes looked up again for every shipment", "Certificates of origin found too late to claim the lower duty", "Shipping papers retyped from supplier PDFs"],
+      builds: [
+        { title: "Customs code and duty check", body: "Suggests the code and the duty for each item, with the source, for your customs officer or broker to confirm." },
+        { title: "Certificate tracker", body: "Matches certificates of origin to shipments and asks the supplier for what's missing." },
+        { title: "Document drafts", body: "Prepares invoices, packing lists and claim files from the records you already have." },
+      ],
+      metrics: ["Hours / shipment", "Duty paid", "Certificates", "On-time entry"],
+    },
   ],
 
   businessOffers: [
+    { title: "Workflow agents", body: "One job done end to end, such as reorders, payment reminders or quotes. The AI prepares each action, your team approves it, and the result goes back into your ERP." },
     { title: "AI Customer Desk", body: "A private AI assistant on LINE OA, WeChat and web that answers customers correctly from your own documents, prices and policies." },
-    { title: "Business Command View", body: "Your scattered data connected into one live dashboard for owners and managers." },
     { title: "Knowledge Brain", body: "Your SOPs, contracts and price lists made searchable. Staff ask in plain language and get the right answer." },
-    { title: "Briefings & Alerts", body: "A daily AI summary of the business in LINE, plus alerts the moment something goes wrong." },
+    { title: "One view and daily brief", body: "You also see it all in one place: a live view for managers, a morning summary in LINE, and an alert when something goes wrong." },
   ],
 
   leaderDay: [
@@ -235,7 +251,7 @@ export const en = {
     "Your business data is not used to train AI models",
     "Encryption in transit and at rest",
     "Role-based access: staff see only what they need",
-    "Audit logs of who accessed what, and when",
+    "Every action logged: who approved it, when and why",
     "Personal data minimised and masked before AI processing",
     "A data processing agreement aligned with Thailand's PDPA",
     "Full data return or deletion when the engagement ends",
@@ -262,20 +278,18 @@ export const en = {
     hero: {
       status1: "AI forward-deployed engineering",
       status2: "Private by design · PDPA aligned",
-      title: "AI that works inside your business.",
-      lead: "We embed with your team, connect your scattered data, and build private AI systems that help owners see clearly and decide faster.",
-      book: "Book a consultation",
+      title: "AI that runs your daily work, on the systems you already have.",
+      lead: "We connect your ERP, Excel and LINE, and switch on one workflow that does real work in 2 to 6 weeks. The AI prepares each action. Your team approves it.",
+      book: "Tell us one problem",
+      assess: "Start with a data assessment",
+      trust: ["No rip-and-replace", "PDPA aligned", "Cloud or in your office"],
       how: "How we work",
       core: "ONE MODEL OF YOUR BUSINESS",
       registered: "Registered company in Thailand",
     },
-    problem: { eyebrow: "The problem", title: "Most businesses have the data. Almost none can see it." },
-    paths: {
-      business: { num: "01 / FOR BUSINESS", title: "An AI operating layer for your company.", items: ["One live view of operations", "AI customer desk on LINE & WeChat", "Daily briefings and alerts"], foot: "For SMEs with 10–200 people" },
-      leaders: { num: "02 / FOR LEADERS", title: "A personal AI agent built around you.", items: ["Morning brief across all your businesses", "Meeting prep and follow-ups", "Decision support on your own data"], foot: "For owners & executives" },
-    },
-    industriesSection: { eyebrow: "Industries", title: "Built for how your industry runs.", lead: "Small and mid-sized businesses with real operations, and owners who need to see them clearly.", view: "View →" },
-    method: { eyebrow: "How we work", title: "From the shop floor to the owner's screen.", step: "STEP" },
+    problem: { eyebrow: "The problem", title: "Your team spends hours moving data between systems." },
+    industriesSection: { eyebrow: "Industries", title: "One workflow, done for you.", lead: "Each industry starts with one job the AI does from start to finish, with your team approving.", view: "View →" },
+    method: { eyebrow: "How we work", title: "One workflow at a time. Live in weeks, not months.", step: "STEP" },
     founderUi: { eyebrow: "A message from the founder", videoEyebrow: "Guidance Nexus · 1-minute overview", videoTitle: "From your data to clear decisions.", watch: "Watch the 1-minute overview", placeholder: "Founder message · video coming soon", photo: "PHOTO", analysisLink: "See how the analysis works" },
     demo: {
       eyebrow: "Try it", title: "Ask your business a question.",
@@ -290,21 +304,21 @@ export const en = {
     },
     cta: {
       eyebrow: "Start here", title: "Tell us one problem.",
-      lead: "Book a free 45-minute AI Opportunity Session. We'll map where AI fits in your business and what it would take. No pressure, no slides.",
+      lead: "The first 45-minute call is free. We'll tell you whether AI can fix it, and which exports we'd need for a data assessment. If it isn't a fit, we'll say so.",
       button: "Book a consultation",
     },
     business: {
-      eyebrow: "For Business", title: "An AI operating layer for your company.",
-      lead: "For small and mid-sized businesses with real operations: factories, logistics, hotels, travel agencies and restaurant groups. We connect what you already use and build the AI on top.",
+      eyebrow: "For Business", title: "AI that does the daily work, one workflow at a time.",
+      lead: "For small and mid-sized businesses with real operations. We connect what you already use, build the AI on top, and your team stays in charge of every decision.",
       indEyebrow: "Industries", indTitle: "Where we work.",
     },
     engagement: {
       eyebrow: "How you start", title: "Small steps. Clear results.",
-      lead: "Every engagement is quoted after the consultation, based on your scope. No open-ended projects.",
+      lead: "Every project is scoped with you, after a free first call and a data assessment on your own exports. You see the full scope before you commit.",
       steps: [
         { t: "Consultation", b: "A free 45-minute session. We learn your business and show where AI fits." },
-        { t: "Discovery", b: "A fixed-scope week on site. You get a clear map of problems, data and opportunities." },
-        { t: "Build", b: "A fixed-scope project, usually 2–6 weeks, delivering one working system." },
+        { t: "Data assessment", b: "We read your exports and show you what they say, how sure we are and where to act first." },
+        { t: "First workflow", b: "A week with your team, then one workflow live in 2 to 6 weeks." },
         { t: "Guardian Care", b: "Monthly monitoring, support and improvements as your business grows." },
       ],
     },
@@ -320,7 +334,7 @@ export const en = {
     how: {
       eyebrow: "How we work", title: "We don't sell software. We deploy engineers.",
       lead: "Forward-deployed engineering means we work inside your operation, not from a distance. We find the real problem first, then build the system around how your business actually runs.",
-      video: { eyebrow: "Step 03 · How the first analysis works", title: "Watch Guidance Nexus read a company's files.", lead: "A real run on a sample company: import and check every file, map how the departments connect, then measure and explain what we found.", watch: "Watch the 85-second walkthrough" },
+      video: { eyebrow: "Step 00 · How the assessment works", title: "Watch Guidance Nexus read a company's files.", lead: "A real run on a sample company: import and check every file, map how the departments connect, then measure and explain what we found.", watch: "Watch the 85-second walkthrough" },
       principles: [
         { t: "On site, not on slides", b: "We sit with the people doing the work, because that's where the real problems are." },
         { t: "Use what you have", b: "Excel, LINE, your ERP, your POS. We connect it rather than replace it." },
@@ -380,12 +394,12 @@ export const en = {
       factBaseV: "Thailand",
       factEmail: "Email",
       eyebrow: "About", title: "A small team that works like your own engineers.",
-      lead: "Guidance Innovation is an AI forward-deployed engineering company. You work directly with the engineer who builds your system, from the first conversation to every update after.",
+      lead: "Guidance Innovations is an AI forward-deployed engineering company. You work directly with the engineer who builds your system, from the first conversation to every update after.",
       bringEyebrow: "What we bring", bringTitle: "Hands-on, end to end.",
     },
     consult: {
       phone: "Phone or LINE ID",
-      consent: "I agree that Guidance Innovation may use these details to contact me about this request, in line with the",
+      consent: "I agree that Guidance Innovations may use these details to contact me about this request, in line with the",
       consentEnd: ".",
       privacy: "privacy policy",
       sending: "Sending…",
@@ -398,14 +412,14 @@ export const en = {
       next: [
         { t: "We reply within one business day", b: "By email or WhatsApp, to agree a time that suits you." },
         { t: "A free 45-minute session", b: "Online or at your office. We learn how your business runs and show where AI fits. No pressure, no slides." },
-        { t: "A first look at your data", b: "We run the data you can share through our development environment and send you a first-impression report: an overall summary and the areas to improve." },
-        { t: "A clear proposal, if there's a fit", b: "A fixed scope and timeline for building your system, with a one-time build price and a monthly Guardian Care price. You decide whether to go ahead." },
+        { t: "A first look at your data", b: "Share the exports you can. We run them through Guidance Nexus on our own machine and send you a first-impression report." },
+        { t: "A clear proposal, if there's a fit", b: "The scope, the timeline and the price for your first workflow, agreed before any work starts. You decide whether to go ahead." },
       ],
       eyebrow: "Book a consultation", title: "Tell us one problem.",
       lead: "A free 45-minute AI Opportunity Session. We'll learn how your business runs and show you where AI can save time and money. Pricing is shared after we understand your scope.",
       direct: "Or reach us directly", thanks: "Thank you.", thanksLead: "We'll reply within one business day.",
       name: "Name", company: "Company", contact: "Email", interest: "I'm interested in",
-      interestOpts: ["For Business", "For Leaders (personal agent)", "Not sure yet"],
+      interestOpts: ["A data assessment", "A first workflow for my business", "A personal agent for leaders", "Not sure yet"],
       industry: "Industry", other: "Other", problem: "The business area you'd most like to improve", problemHint: "e.g. stock counts, delivery tracking, guest replies, branch reporting", business: "Tell us about your business", businessHint: "What you do, team size, branches, and the systems you use today.", submit: "Request session",
     },
     notFound: { title: "This page doesn't exist.", lead: "Head back to the homepage.", button: "Back to homepage" },
@@ -413,11 +427,14 @@ export const en = {
       eyebrow: "Questions",
       title: "What owners usually ask.",
       items: [
-        { q: "How much does it cost?", a: "The first consultation is free. After it, every engagement is quoted as a fixed scope with a clear price, based on what you need. No open-ended projects." },
-        { q: "How long before we see results?", a: "Discovery takes one week on site. A first working system is usually delivered in 2 to 6 weeks, depending on scope." },
-        { q: "Do we have to replace our current software?", a: "No. We connect what you already use, such as Excel, LINE, your ERP, accounting and POS, and build the AI on top." },
-        { q: "Do we need our own IT team?", a: "No. We build the system and, with Guardian Care, monitor and improve it every month. Your team just uses it." },
+        { q: "Do we have to replace our ERP or other software?", a: "No. We work on top of what you already use, such as your ERP, Excel, LINE, accounting and POS, and write approved results back to it." },
+        { q: "What do you need from us to start?", a: "Exports from the systems you already use, in CSV or Excel. We assess them first and show you the results before anything is built." },
+        { q: "What happens when the AI is wrong?", a: "At first, a person approves every action before it happens. Corrections are logged with a reason, and the ones that repeat become rules." },
+        { q: "How long before we see results?", a: "A first workflow is usually live in 2 to 6 weeks, depending on the data and the scope." },
+        { q: "What does it cost?", a: "The first call is free. We scope the price with you after the data assessment, once we know the workflow, the data and the setup you want. You see the full scope before you commit." },
         { q: "Is our data safe? Will it be used to train AI?", a: "Your data stays yours and is not used to train AI models. You choose Private, Hybrid or Managed deployment, and every project includes a PDPA-aligned data processing agreement." },
+        { q: "Who owns what you build?", a: "You do. You own your data and the systems we build for you, including the rules, the decision log and the documentation." },
+        { q: "Do we need our own IT team?", a: "No. We build the system and, with Guardian Care, monitor and improve it every month. If you have an IT team or an ERP vendor, we work with them on access." },
         { q: "Which languages do you support?", a: "Our AI systems answer in Thai, English and Chinese, so your staff and customers can use the language they prefer." },
       ],
     },

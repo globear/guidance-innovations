@@ -3,8 +3,8 @@ import type { Content } from "./content";
 
 export const ms: Content = {
   meta: {
-    title: "Guidance Innovation | Kejuruteraan AI Forward-Deployed",
-    description: "Kami bekerja bersama pasukan anda, menghubungkan data operasi anda, dan membina sistem AI peribadi yang membantu pemilik melihat dengan jelas dan membuat keputusan lebih pantas.",
+    title: "Guidance Innovations | AI yang berfungsi di atas ERP anda",
+    description: "Kami menghantar jurutera untuk menghubungkan ERP, Excel dan LINE anda, kemudian melancarkan AI yang menyiapkan satu kerja dari mula hingga akhir. Pasukan anda meluluskan setiap tindakan. Tiada sistem yang diganti.",
   },
 
   founder: {
@@ -15,17 +15,18 @@ export const ms: Content = {
   },
 
   problems: [
-    { k: "01", title: "Data di sepuluh tempat", body: "Fail Excel, kumpulan LINE, POS, perakaunan, kertas. Tiada siapa nampak gambaran penuh." },
-    { k: "02", title: "Laporan tiba terlalu lewat", body: "Apabila laporan bulanan sampai, masalah itu sudah merugikan anda." },
-    { k: "03", title: "Keputusan berdasarkan gerak hati", body: "Pemilik menghabiskan masa mengejar angka, bukannya bertindak berdasarkannya." },
+    { k: "01", title: "Data di sepuluh tempat", body: "Pesanan dalam ERP, stok dalam Excel, pelanggan di LINE, invois dalam perakaunan. Tiada siapa nampak gambaran penuh." },
+    { k: "02", title: "Orang yang memindahkannya", body: "Pasukan anda menyalin, menyemak dan mengejar sepanjang hari, dan satu kesilapan menaip terbawa dari pesanan hingga ke invois." },
+    { k: "03", title: "Papan pemuka tidak menyelesaikannya", body: "Ia menunjukkan masalah, selalunya selepas anda sudah rugi. Masih perlu ada orang yang membuat kerjanya." },
   ],
 
   method: [
-    { k: "01", name: "Teroka", time: "Minggu 1", body: "Kami duduk bersama pasukan anda di lokasi. Memerhati operasi, menemu bual kakitangan, memetakan aliran kerja dan data sebenar, dan mencari di mana masa serta wang bocor." },
-    { k: "02", name: "Hubung", time: "Minggu 2–3", body: "Kami menghubungkan sistem sedia ada anda: Excel, ERP, perakaunan, POS, GPS, LINE OA, WeChat dan API. Tidak perlu buang dan ganti." },
-    { k: "03", name: "Model", time: "Minggu 3–4", body: "Kami menyusun perniagaan anda ke dalam satu model: pesanan, pelanggan, aset, kakitangan, stok. Sistem akhirnya memahami cara anda bekerja." },
-    { k: "04", name: "Putus", time: "Minggu 4–6", body: "Paparan arahan langsung untuk pemilik, AI yang menjawab soalan dalam bahasa biasa, taklimat harian dan amaran dihantar ke LINE." },
-    { k: "05", name: "Jaga", time: "Berterusan", body: "Kami kekal. Pemantauan, penambahbaikan dan kegunaan baharu setiap bulan, supaya sistem berkembang bersama perniagaan." },
+    { k: "00", name: "Nilai", time: "Sebelum minggu 1", body: "Kami membaca eksport anda dalam Guidance Nexus dan menunjukkan bagaimana perniagaan anda berjalan, di mana AI berbaloi dan apa yang patut dibina dahulu." },
+    { k: "01", name: "Turun padang", time: "Minggu 1", body: "Kami duduk bersama pasukan anda, melihat kerja sebenar dan mengesahkan aliran kerja pertama. Kami catat angka hari ini supaya hasilnya boleh diukur." },
+    { k: "02", name: "Hubung", time: "Minggu 1–2", body: "Kami menghubungkan hanya data yang diperlukan aliran kerja itu: ERP, Excel, LINE, e-mel, POS. Tiada yang diganti." },
+    { k: "03", name: "Automasikan satu aliran kerja", time: "Minggu 2–6", body: "AI mula membuat kerja. Seorang manusia meluluskan setiap tindakan sehingga ia dipercayai, dan tindakan yang diluluskan kembali ke ERP anda." },
+    { k: "04", name: "Belajar", time: "Setiap minggu", body: "Pembetulan yang berulang menjadi peraturan apabila pengurus meluluskannya. Sistem bertambah baik setiap minggu." },
+    { k: "05", name: "Kembangkan", time: "Bulan 3 dan seterusnya", body: "Peta yang sama menjadikan aliran kerja kedua dan ketiga lebih cepat dan lebih murah dibina." },
   ],
 
   industries: [
@@ -33,8 +34,8 @@ export const ms: Content = {
       slug: "factories",
       name: "Kilang",
       forTitle: "Untuk kilang.",
-      short: "Pengeluaran, masa henti dan stok dalam satu paparan langsung.",
-      headline: "Lihat seluruh lantai kilang dari satu skrin.",
+      short: "Mengesan bahan yang akan lewat sebelum barisan berhenti, dan mendraf mesej kepada pembekal untuk kelulusan anda.",
+      headline: "Tahu bahan mana yang akan lewat, sebelum barisan berhenti.",
       pains: ["Angka pengeluaran dikumpul secara manual", "Masa henti dikesan berjam-jam kemudian", "Stok dan pesanan tidak selaras"],
       builds: [
         { title: "Paparan arahan pengeluaran", body: "Pengeluaran, masa henti dan hasil setiap barisan, dikemas kini sepanjang hari." },
@@ -47,7 +48,7 @@ export const ms: Content = {
       slug: "logistics",
       name: "Logistik",
       forTitle: "Untuk logistik.",
-      short: "Setiap lori, perjalanan dan penghantaran, dijejak dan dikira kosnya.",
+      short: "Menandakan perjalanan yang akan lewat, merancang semula laluan dan menyediakan mesej LINE kepada pelanggan.",
       headline: "Ketahui status setiap penghantaran, sebelum pelanggan menelefon.",
       pains: ["Kemas kini status bertaburan dalam sembang pemandu", "Penghantaran lewat dikesan terlalu lambat", "Tiada kos jelas bagi setiap perjalanan"],
       builds: [
@@ -61,8 +62,8 @@ export const ms: Content = {
       slug: "hotels",
       name: "Hotel",
       forTitle: "Untuk hotel.",
-      short: "Penghunian, hasil dan AI tetamu pelbagai bahasa 24/7.",
-      headline: "Urus hotel berdasarkan angka, dan jawab setiap tetamu serta-merta.",
+      short: "Menjawab tetamu siang dan malam dalam bahasa mereka, dan menghantar isu sebenar kepada kaunter hadapan.",
+      headline: "Jawab setiap tetamu dengan segera, dan ringankan kaunter hadapan.",
       pains: ["Soalan tetamu dalam tiga bahasa membanjiri kakitangan", "Data hasil terpisah merentas saluran", "Lambat bertindak terhadap perubahan penghunian"],
       builds: [
         { title: "Meja AI tetamu", body: "Menjawab tetamu di LINE, WeChat dan web, dalam bahasa Thai, Inggeris dan Cina, berdasarkan polisi anda sendiri." },
@@ -75,8 +76,8 @@ export const ms: Content = {
       slug: "travel",
       name: "Agensi pelancongan",
       forTitle: "Untuk agensi pelancongan.",
-      short: "AI yang menjawab pertanyaan dan menyediakan sebut harga.",
-      headline: "Jadikan setiap pertanyaan jawapan yang pantas dan tepat.",
+      short: "Membaca setiap pertanyaan dan menyediakan sebut harga yang sedia dihantar dalam beberapa minit.",
+      headline: "Jadikan setiap pertanyaan satu sebut harga, dalam beberapa minit.",
       pains: ["Soalan yang sama dijawab sepanjang hari", "Sebut harga mengambil masa berjam-jam", "Prospek hilang di antara sembang"],
       builds: [
         { title: "AI pertanyaan", body: "Menjawab pelanggan dengan betul berdasarkan pakej, peraturan dan FAQ anda, di LINE dan WeChat." },
@@ -89,8 +90,8 @@ export const ms: Content = {
       slug: "restaurants",
       name: "Restoran francais",
       forTitle: "Untuk restoran francais.",
-      short: "Setiap cawangan dibandingkan, setiap pagi.",
-      headline: "Setiap cawangan, dibandingkan dan dijelaskan, setiap pagi.",
+      short: "Membandingkan setiap cawangan setiap pagi dan memberitahu setiap pengurus satu perkara yang perlu dibaiki hari ini.",
+      headline: "Satu perkara untuk dibaiki hari ini, bagi setiap cawangan.",
       pains: ["Laporan cawangan tiba dalam format berbeza", "Kos makanan meningkat tanpa disedari", "Tiada cara pantas membandingkan cawangan"],
       builds: [
         { title: "Paparan arahan cawangan", body: "Jualan, kunjungan dan kos makanan setiap cawangan, sebelah-menyebelah." },
@@ -99,13 +100,27 @@ export const ms: Content = {
       ],
       metrics: ["Jualan / cawangan", "% kos makanan", "Tiket", "Purata bil"],
     },
+    {
+      slug: "importers",
+      name: "Pengimport & pengeksport",
+      forTitle: "Untuk pengimport & pengeksport.",
+      short: "Menghubungkan setiap produk dengan kod kastam, duti dan pelanggannya, serta menyediakan dokumennya.",
+      headline: "Kod kastam, duti dan dokumen setiap penghantaran, sedia untuk disemak.",
+      pains: ["Kod kastam dicari semula bagi setiap penghantaran", "Sijil asal ditemui terlalu lewat untuk menikmati kadar duti lebih rendah", "Dokumen penghantaran ditaip semula daripada PDF pembekal"],
+      builds: [
+        { title: "Semakan kod dan duti", body: "Mencadangkan kod dan duti bagi setiap barang berserta sumbernya, untuk disahkan oleh pegawai kastam atau broker anda." },
+        { title: "Penjejak sijil", body: "Memadankan sijil asal dengan penghantaran dan meminta dokumen yang kurang daripada pembekal." },
+        { title: "Draf dokumen", body: "Menyediakan invois, senarai pembungkusan dan fail tuntutan daripada rekod yang anda sudah ada." },
+      ],
+      metrics: ["Jam / penghantaran", "Duti dibayar", "Sijil", "Ikrar tepat masa"],
+    },
   ],
 
   businessOffers: [
+    { title: "Ejen aliran kerja", body: "Satu kerja dari mula hingga akhir, seperti pesanan semula, tuntutan bayaran atau sebut harga. AI menyediakan setiap tindakan, pasukan anda meluluskan, dan hasilnya kembali ke ERP anda." },
     { title: "Meja Pelanggan AI", body: "Pembantu AI peribadi di LINE OA, WeChat dan web yang menjawab pelanggan dengan tepat berdasarkan dokumen, harga dan polisi anda sendiri." },
-    { title: "Paparan Arahan Perniagaan", body: "Data anda yang bertaburan dihubungkan ke dalam satu papan pemuka langsung untuk pemilik dan pengurus." },
     { title: "Otak Pengetahuan", body: "SOP, kontrak dan senarai harga anda boleh dicari. Kakitangan bertanya dalam bahasa biasa dan mendapat jawapan yang betul." },
-    { title: "Taklimat & Amaran", body: "Ringkasan AI harian perniagaan dalam LINE, serta amaran sebaik sahaja berlaku masalah." },
+    { title: "Satu paparan dan ringkasan harian", body: "Anda juga melihat semuanya di satu tempat: paparan langsung untuk pengurus, ringkasan pagi di LINE, dan amaran apabila ada yang tidak kena." },
   ],
 
   leaderDay: [
@@ -136,7 +151,7 @@ export const ms: Content = {
     "Data perniagaan anda tidak digunakan untuk melatih model AI",
     "Penyulitan semasa penghantaran dan penyimpanan",
     "Akses berasaskan peranan: kakitangan hanya melihat apa yang mereka perlukan",
-    "Log audit tentang siapa mengakses apa, dan bila",
+    "Setiap tindakan direkodkan: siapa meluluskan, bila dan mengapa",
     "Data peribadi diminimumkan dan disamarkan sebelum pemprosesan AI",
     "Perjanjian pemprosesan data yang selaras dengan PDPA Thailand",
     "Pemulangan atau pemadaman data sepenuhnya apabila perkhidmatan tamat",
@@ -162,20 +177,18 @@ export const ms: Content = {
     hero: {
       status1: "Kejuruteraan AI forward-deployed",
       status2: "Peribadi secara reka bentuk · Selaras PDPA",
-      title: "AI yang bekerja di dalam perniagaan anda.",
-      lead: "Kami bekerja bersama pasukan anda, menghubungkan data anda yang bertaburan, dan membina sistem AI peribadi yang membantu pemilik melihat dengan jelas dan membuat keputusan lebih pantas.",
-      book: "Tempah konsultasi",
+      title: "AI yang membuat kerja harian anda, di atas sistem yang anda sudah ada.",
+      lead: "Kami menghubungkan ERP, Excel dan LINE anda, kemudian melancarkan satu aliran kerja yang benar-benar berfungsi dalam 2 hingga 6 minggu. AI menyediakan setiap tindakan. Pasukan anda meluluskannya.",
+      book: "Beritahu kami satu masalah",
       how: "Cara kami bekerja",
       core: "SATU MODEL PERNIAGAAN ANDA",
       registered: "Syarikat berdaftar di Thailand",
+      assess: "Mulakan dengan penilaian data",
+      trust: ["Tiada sistem dirombak", "Selaras dengan PDPA", "Awan atau di pejabat anda"],
     },
-    problem: { eyebrow: "Masalahnya", title: "Kebanyakan perniagaan ada data. Hampir tiada yang dapat melihatnya." },
-    paths: {
-      business: { num: "01 / UNTUK PERNIAGAAN", title: "Lapisan operasi AI untuk syarikat anda.", items: ["Satu paparan operasi langsung", "Meja pelanggan AI di LINE & WeChat", "Taklimat harian dan amaran"], foot: "Untuk PKS dengan 10–200 orang" },
-      leaders: { num: "02 / UNTUK PEMIMPIN", title: "Ejen AI peribadi yang dibina di sekeliling anda.", items: ["Taklimat pagi merentas semua perniagaan anda", "Persediaan mesyuarat dan susulan", "Sokongan keputusan berdasarkan data anda sendiri"], foot: "Untuk pemilik & eksekutif" },
-    },
-    industriesSection: { eyebrow: "Industri", title: "Dibina mengikut cara industri anda berjalan.", lead: "Perniagaan kecil dan sederhana dengan operasi sebenar, dan pemilik yang perlu melihatnya dengan jelas.", view: "Lihat →" },
-    method: { eyebrow: "Cara kami bekerja", title: "Dari lantai operasi ke skrin pemilik.", step: "LANGKAH" },
+    problem: { eyebrow: "Masalahnya", title: "Pasukan anda menghabiskan berjam-jam memindahkan data antara sistem." },
+    industriesSection: { eyebrow: "Industri", title: "Satu kerja, disiapkan untuk anda.", lead: "Setiap industri bermula dengan satu kerja yang dilakukan AI dari mula hingga akhir, dengan pasukan anda meluluskannya.", view: "Lihat →" },
+    method: { eyebrow: "Cara kami bekerja", title: "Satu aliran kerja pada satu masa. Siap dalam beberapa minggu, bukan berbulan-bulan.", step: "LANGKAH" },
     founderUi: { eyebrow: "Pesanan daripada pengasas", videoEyebrow: "Guidance Nexus · Gambaran 1 minit", videoTitle: "Daripada data anda kepada keputusan yang jelas.", watch: "Tonton gambaran 1 minit", placeholder: "Pesanan pengasas · video akan datang", photo: "FOTO", analysisLink: "Lihat cara analisis berfungsi" },
     demo: {
       eyebrow: "Cuba", title: "Tanya perniagaan anda satu soalan.",
@@ -190,21 +203,21 @@ export const ms: Content = {
     },
     cta: {
       eyebrow: "Mula di sini", title: "Beritahu kami satu masalah.",
-      lead: "Tempah Sesi Peluang AI percuma selama 45 minit. Kami akan memetakan di mana AI sesuai dalam perniagaan anda dan apa yang diperlukan. Tiada tekanan, tiada slaid.",
+      lead: "Panggilan pertama selama 45 minit adalah percuma. Kami akan memberitahu sama ada AI boleh menyelesaikannya, dan eksport apa yang diperlukan untuk penilaian data. Jika tidak sesuai, kami akan berterus terang.",
       button: "Tempah konsultasi",
     },
     business: {
-      eyebrow: "Untuk Perniagaan", title: "Lapisan operasi AI untuk syarikat anda.",
-      lead: "Untuk perniagaan kecil dan sederhana dengan operasi sebenar: kilang, logistik, hotel, agensi pelancongan dan kumpulan restoran. Kami menghubungkan apa yang anda sudah guna dan membina AI di atasnya.",
+      eyebrow: "Untuk Perniagaan", title: "AI yang membuat kerja harian, satu aliran kerja pada satu masa.",
+      lead: "Untuk perniagaan kecil dan sederhana dengan operasi sebenar. Kami menghubungkan apa yang anda sudah guna, membina AI di atasnya, dan pasukan anda kekal memegang setiap keputusan.",
       indEyebrow: "Industri", indTitle: "Di mana kami bekerja.",
     },
     engagement: {
       eyebrow: "Cara bermula", title: "Langkah kecil. Hasil yang jelas.",
-      lead: "Setiap projek disebut harga selepas konsultasi, berdasarkan skop anda. Tiada projek tanpa had.",
+      lead: "Setiap projek ditentukan skopnya bersama anda, selepas panggilan pertama percuma dan penilaian data ke atas eksport anda. Anda melihat skop penuh sebelum membuat keputusan.",
       steps: [
         { t: "Konsultasi", b: "Sesi percuma 45 minit. Kami memahami perniagaan anda dan menunjukkan di mana AI sesuai." },
-        { t: "Penemuan", b: "Seminggu di lokasi dengan skop tetap. Anda mendapat peta jelas tentang masalah, data dan peluang." },
-        { t: "Bina", b: "Projek skop tetap, biasanya 2–6 minggu, menghasilkan satu sistem yang berfungsi." },
+        { t: "Penilaian data", b: "Kami membaca eksport anda dan menunjukkan apa yang dinyatakan oleh angka, sejauh mana kami yakin, dan di mana patut bertindak dahulu." },
+        { t: "Aliran kerja pertama", b: "Seminggu bersama pasukan anda, kemudian satu aliran kerja berjalan dalam 2 hingga 6 minggu." },
         { t: "Guardian Care", b: "Pemantauan, sokongan dan penambahbaikan bulanan seiring perniagaan anda berkembang." },
       ],
     },
@@ -220,7 +233,7 @@ export const ms: Content = {
     how: {
       eyebrow: "Cara kami bekerja", title: "Kami tidak menjual perisian. Kami menempatkan jurutera.",
       lead: "Kejuruteraan forward-deployed bermaksud kami bekerja di dalam operasi anda, bukan dari jauh. Kami mencari masalah sebenar dahulu, kemudian membina sistem mengikut cara perniagaan anda benar-benar berjalan.",
-      video: { eyebrow: "Langkah 03 · Cara analisis pertama berfungsi", title: "Lihat Guidance Nexus membaca fail syarikat.", lead: "Larian sebenar pada syarikat contoh: import dan semak setiap fail, petakan cara jabatan bersambung, kemudian ukur dan terangkan dapatan.", watch: "Tonton panduan 85 saat" },
+      video: { eyebrow: "Langkah 00 · Bagaimana penilaian berjalan", title: "Lihat Guidance Nexus membaca fail syarikat.", lead: "Larian sebenar pada syarikat contoh: import dan semak setiap fail, petakan cara jabatan bersambung, kemudian ukur dan terangkan dapatan.", watch: "Tonton panduan 85 saat" },
       principles: [
         { t: "Di lokasi, bukan di slaid", b: "Kami duduk bersama orang yang melakukan kerja, kerana di situlah masalah sebenar berada." },
         { t: "Guna apa yang anda ada", b: "Excel, LINE, ERP anda, POS anda. Kami menghubungkannya, bukan menggantikannya." },
@@ -280,12 +293,12 @@ export const ms: Content = {
       factBaseV: "Thailand",
       factEmail: "E-mel",
       eyebrow: "Tentang", title: "Pasukan kecil yang bekerja seperti jurutera anda sendiri.",
-      lead: "Guidance Innovation ialah syarikat kejuruteraan AI forward-deployed. Anda bekerja terus dengan jurutera yang membina sistem anda, dari perbualan pertama hingga setiap kemas kini selepasnya.",
+      lead: "Guidance Innovations ialah syarikat kejuruteraan AI forward-deployed. Anda bekerja terus dengan jurutera yang membina sistem anda, dari perbualan pertama hingga setiap kemas kini selepasnya.",
       bringEyebrow: "Apa yang kami bawa", bringTitle: "Terlibat sepenuhnya, dari awal hingga akhir.",
     },
     consult: {
       phone: "Telefon atau LINE ID",
-      consent: "Saya bersetuju Guidance Innovation menggunakan butiran ini untuk menghubungi saya tentang permintaan ini, selaras dengan",
+      consent: "Saya bersetuju Guidance Innovations menggunakan butiran ini untuk menghubungi saya tentang permintaan ini, selaras dengan",
       consentEnd: ".",
       privacy: "dasar privasi",
       sending: "Menghantar…",
@@ -298,14 +311,14 @@ export const ms: Content = {
       next: [
         { t: "Kami membalas dalam satu hari bekerja", b: "Melalui e-mel atau WhatsApp, untuk menetapkan masa yang sesuai untuk anda." },
         { t: "Sesi percuma 45 minit", b: "Dalam talian atau di pejabat anda. Kami fahami cara perniagaan anda berjalan dan tunjukkan di mana AI boleh membantu. Tiada tekanan, tiada slaid." },
-        { t: "Tinjauan awal data anda", b: "Kami jalankan data yang boleh anda kongsi dalam persekitaran pembangunan kami dan hantar laporan tinjauan awal: ringkasan keseluruhan dan bahagian yang perlu diperbaiki." },
-        { t: "Cadangan yang jelas, jika sesuai", b: "Skop dan garis masa yang tetap untuk membina sistem anda, dengan harga pembangunan sekali bayar dan harga Guardian Care bulanan. Anda tentukan sama ada mahu teruskan." },
+        { t: "Tinjauan awal data anda", b: "Hantar eksport yang boleh anda kongsi. Kami memprosesnya melalui Guidance Nexus pada mesin kami sendiri dan memberi anda laporan awal." },
+        { t: "Cadangan yang jelas, jika sesuai", b: "Skop, garis masa dan harga aliran kerja pertama, dipersetujui sebelum kerja bermula. Anda tentukan sama ada mahu teruskan." },
       ],
       eyebrow: "Tempah konsultasi", title: "Beritahu kami satu masalah.",
       lead: "Sesi Peluang AI percuma selama 45 minit. Kami akan memahami bagaimana perniagaan anda berjalan dan menunjukkan di mana AI boleh menjimatkan masa dan wang. Harga dikongsi selepas kami memahami skop anda.",
       direct: "Atau hubungi kami terus", thanks: "Terima kasih.", thanksLead: "Kami akan membalas dalam satu hari bekerja.",
       name: "Nama", company: "Syarikat", contact: "E-mel", interest: "Saya berminat dengan",
-      interestOpts: ["Untuk Perniagaan", "Untuk Pemimpin (ejen peribadi)", "Belum pasti"],
+      interestOpts: ["Penilaian data", "Aliran kerja pertama untuk perniagaan saya", "Ejen peribadi untuk pemimpin", "Belum pasti"],
       industry: "Industri", other: "Lain-lain", problem: "Bahagian perniagaan yang paling ingin anda perbaiki", problemHint: "cth. kiraan stok, jejak penghantaran, balasan tetamu, laporan cawangan", business: "Ceritakan tentang perniagaan anda", businessHint: "Apa yang anda jalankan, saiz pasukan, cawangan dan sistem yang anda guna sekarang.", submit: "Minta sesi",
     },
     notFound: { title: "Halaman ini tidak wujud.", lead: "Kembali ke laman utama.", button: "Kembali ke laman utama" },
@@ -313,11 +326,14 @@ export const ms: Content = {
       eyebrow: "Soalan lazim",
       title: "Soalan yang biasa ditanya oleh pemilik perniagaan.",
       items: [
-        { q: "Berapakah kosnya?", a: "Konsultasi pertama adalah percuma. Selepas itu, setiap projek disebut harga dengan skop tetap dan harga yang jelas, berdasarkan keperluan anda. Tiada projek tanpa had." },
-        { q: "Berapa lama sebelum kami nampak hasil?", a: "Discovery mengambil masa satu minggu di lokasi. Sistem pertama yang berfungsi biasanya disiapkan dalam 2 hingga 6 minggu, bergantung pada skop." },
-        { q: "Perlukah kami menggantikan perisian sedia ada?", a: "Tidak. Kami menyambungkan apa yang anda sudah guna, seperti Excel, LINE, ERP, perakaunan dan POS, dan membina AI di atasnya." },
-        { q: "Perlukah kami ada pasukan IT sendiri?", a: "Tidak. Kami membina sistem dan, melalui Guardian Care, memantau serta menambah baiknya setiap bulan. Pasukan anda hanya perlu menggunakannya." },
+        { q: "Perlukah kami menggantikan ERP atau perisian lain?", a: "Tidak. Kami bekerja di atas apa yang anda sudah guna, seperti ERP, Excel, LINE, perakaunan dan POS, dan menulis semula hasil yang diluluskan ke dalamnya." },
+        { q: "Apa yang anda perlukan daripada kami untuk bermula?", a: "Eksport daripada sistem yang anda sudah guna, dalam CSV atau Excel. Kami menilainya dahulu dan menunjukkan hasilnya sebelum membina apa-apa." },
+        { q: "Bagaimana jika AI tersilap?", a: "Pada permulaan, seorang manusia meluluskan setiap tindakan sebelum ia dijalankan. Pembetulan direkodkan berserta sebabnya, dan yang berulang menjadi peraturan." },
+        { q: "Berapa lama sebelum kami nampak hasil?", a: "Aliran kerja pertama biasanya berjalan dalam 2 hingga 6 minggu, bergantung pada data dan skop." },
+        { q: "Berapakah kosnya?", a: "Panggilan pertama adalah percuma. Kami menetapkan harga bersama anda selepas penilaian data, apabila aliran kerja, data dan cara pemasangan sudah jelas. Anda melihat skop penuh sebelum membuat keputusan." },
         { q: "Adakah data kami selamat? Adakah ia digunakan untuk melatih AI?", a: "Data anda kekal milik anda dan tidak digunakan untuk melatih model AI. Anda memilih penggunaan Private, Hybrid atau Managed, dan setiap projek disertakan perjanjian pemprosesan data yang selaras dengan PDPA." },
+        { q: "Siapa pemilik apa yang anda bina?", a: "Anda. Data dan sistem yang kami bina untuk anda adalah milik anda, termasuk peraturan, log keputusan dan dokumentasi." },
+        { q: "Perlukah kami ada pasukan IT sendiri?", a: "Tidak. Kami membina sistem dan, melalui Guardian Care, memantau serta menambah baiknya setiap bulan. Pasukan anda hanya perlu menggunakannya." },
         { q: "Bahasa apa yang disokong?", a: "Sistem AI kami menjawab dalam bahasa Thai, Inggeris dan Cina, supaya kakitangan dan pelanggan anda boleh menggunakan bahasa pilihan mereka." },
       ],
     },

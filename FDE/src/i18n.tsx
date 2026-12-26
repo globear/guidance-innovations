@@ -32,6 +32,7 @@ function browserLang(): Lang {
 
 // A "?lang=" link or an earlier pick counts as chosen; otherwise the pop-up asks.
 function initial(): { lang: Lang; chosen: boolean } {
+  if (typeof window === "undefined") return { lang: "en", chosen: true }; // pre-rendered pages are English
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (isLang(q)) { localStorage.setItem("lang", q); return { lang: q, chosen: true }; }
@@ -52,7 +53,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", dict[lang].meta.description);
+    // English pages keep the page's own pre-rendered description.
+    if (lang !== "en") document.querySelector('meta[name="description"]')?.setAttribute("content", dict[lang].meta.description);
   }, [lang]);
 
   const setLang = (l: Lang) => {

@@ -3,8 +3,8 @@ import type { Content } from "./content";
 
 export const vi: Content = {
   meta: {
-    title: "Guidance Innovation | Kỹ thuật AI triển khai tại chỗ",
-    description: "Chúng tôi làm việc cùng đội ngũ của bạn, kết nối dữ liệu vận hành và xây dựng hệ thống AI riêng tư giúp chủ doanh nghiệp nhìn rõ và ra quyết định nhanh hơn.",
+    title: "Guidance Innovations | AI hoạt động trên nền ERP của bạn",
+    description: "Chúng tôi cử kỹ sư đến kết nối ERP, Excel và LINE của bạn, rồi đưa vào chạy một AI làm trọn một việc từ đầu đến cuối. Đội ngũ của bạn phê duyệt mọi hành động. Không phải thay hệ thống nào.",
   },
 
   founder: {
@@ -15,17 +15,18 @@ export const vi: Content = {
   },
 
   problems: [
-    { k: "01", title: "Dữ liệu nằm ở mười nơi", body: "File Excel, nhóm LINE, POS, kế toán, giấy tờ. Không ai thấy được toàn cảnh." },
-    { k: "02", title: "Báo cáo đến quá muộn", body: "Khi báo cáo tháng đến tay, vấn đề đã khiến bạn mất tiền." },
-    { k: "03", title: "Quyết định dựa vào cảm tính", body: "Chủ doanh nghiệp dành thời gian đi tìm số liệu thay vì hành động dựa trên chúng." },
+    { k: "01", title: "Dữ liệu nằm ở mười nơi", body: "Đơn hàng trong ERP, tồn kho trong Excel, khách hàng trên LINE, hóa đơn trong phần mềm kế toán. Không ai thấy được bức tranh toàn cảnh." },
+    { k: "02", title: "Con người phải chuyển tay", body: "Đội ngũ của bạn sao chép, kiểm tra và đôn đốc cả ngày, và một lỗi gõ nhỏ đi theo từ đơn hàng đến tận hóa đơn." },
+    { k: "03", title: "Bảng điều khiển không giải quyết được", body: "Nó chỉ cho thấy vấn đề, thường là sau khi bạn đã mất tiền. Vẫn phải có người làm việc đó." },
   ],
 
   method: [
-    { k: "01", name: "Khám phá", time: "Tuần 1", body: "Chúng tôi làm việc cùng đội ngũ của bạn tại chỗ. Quan sát vận hành, phỏng vấn nhân viên, vẽ lại dòng chảy công việc và dữ liệu thực tế, tìm ra nơi thời gian và tiền bạc bị thất thoát." },
-    { k: "02", name: "Kết nối", time: "Tuần 2–3", body: "Chúng tôi kết nối các hệ thống bạn đang có: Excel, ERP, kế toán, POS, GPS, LINE OA, WeChat và API. Không cần đập bỏ làm lại." },
-    { k: "03", name: "Mô hình hóa", time: "Tuần 3–4", body: "Chúng tôi cấu trúc doanh nghiệp của bạn thành một mô hình thống nhất: đơn hàng, khách hàng, tài sản, nhân sự, tồn kho. Hệ thống cuối cùng đã hiểu cách bạn làm việc." },
-    { k: "04", name: "Quyết định", time: "Tuần 4–6", body: "Màn hình chỉ huy trực tiếp cho chủ doanh nghiệp, AI trả lời câu hỏi bằng ngôn ngữ thường ngày, bản tin hằng ngày và cảnh báo gửi qua LINE." },
-    { k: "05", name: "Bảo vệ", time: "Liên tục", body: "Chúng tôi ở lại. Giám sát, cải tiến và thêm ứng dụng mới mỗi tháng, để hệ thống lớn lên cùng doanh nghiệp." },
+    { k: "00", name: "Đánh giá", time: "Trước tuần 1", body: "Chúng tôi đọc dữ liệu xuất của bạn trong Guidance Nexus và cho thấy doanh nghiệp vận hành ra sao, AI đáng tiền ở đâu và nên xây gì trước." },
+    { k: "01", name: "Tại chỗ", time: "Tuần 1", body: "Chúng tôi ngồi cùng đội ngũ của bạn, quan sát công việc thật và chốt quy trình đầu tiên. Chúng tôi ghi lại con số hôm nay để đo được kết quả." },
+    { k: "02", name: "Kết nối", time: "Tuần 1–2", body: "Chúng tôi chỉ kết nối dữ liệu mà quy trình đó cần: ERP, Excel, LINE, email, POS. Không thay thế gì cả." },
+    { k: "03", name: "Tự động hóa một quy trình", time: "Tuần 2–6", body: "AI bắt đầu làm việc. Con người phê duyệt từng hành động cho đến khi đủ tin cậy, và hành động đã duyệt quay lại ERP của bạn." },
+    { k: "04", name: "Học", time: "Mỗi tuần", body: "Những chỉnh sửa lặp lại trở thành quy tắc khi quản lý phê duyệt. Hệ thống tốt lên mỗi tuần." },
+    { k: "05", name: "Mở rộng", time: "Từ tháng thứ 3", body: "Cùng một bản đồ giúp quy trình thứ hai và thứ ba được xây nhanh hơn và rẻ hơn." },
   ],
 
   industries: [
@@ -33,8 +34,8 @@ export const vi: Content = {
       slug: "factories",
       name: "Nhà máy",
       forTitle: "Dành cho nhà máy.",
-      short: "Sản lượng, thời gian dừng máy và tồn kho trên một màn hình trực tiếp.",
-      headline: "Nhìn toàn bộ xưởng sản xuất từ một màn hình.",
+      short: "Phát hiện vật tư sẽ về trễ trước khi dây chuyền dừng, và soạn sẵn tin nhắn cho nhà cung cấp để bạn duyệt.",
+      headline: "Biết vật tư nào sẽ về trễ, trước khi dây chuyền dừng.",
       pains: ["Số liệu sản xuất thu thập thủ công", "Dừng máy vài giờ sau mới phát hiện", "Tồn kho và đơn hàng không khớp"],
       builds: [
         { title: "Màn hình chỉ huy sản xuất", body: "Sản lượng, thời gian dừng và tỷ lệ đạt theo từng dây chuyền, cập nhật suốt ngày." },
@@ -47,7 +48,7 @@ export const vi: Content = {
       slug: "logistics",
       name: "Logistics",
       forTitle: "Dành cho logistics.",
-      short: "Mọi xe tải, chuyến đi và đơn giao, đều được theo dõi và tính chi phí.",
+      short: "Cảnh báo chuyến sẽ trễ, lên lại lộ trình và chuẩn bị tin nhắn LINE cho khách hàng.",
       headline: "Biết tình trạng mọi đơn giao, trước khi khách hàng gọi.",
       pains: ["Cập nhật trạng thái rải rác trong các nhóm chat tài xế", "Phát hiện giao trễ quá muộn", "Không rõ chi phí mỗi chuyến"],
       builds: [
@@ -61,8 +62,8 @@ export const vi: Content = {
       slug: "hotels",
       name: "Khách sạn",
       forTitle: "Dành cho khách sạn.",
-      short: "Công suất phòng, doanh thu và AI hỗ trợ khách đa ngôn ngữ 24/7.",
-      headline: "Vận hành khách sạn bằng số liệu, và trả lời mọi khách ngay lập tức.",
+      short: "Trả lời khách ngày đêm bằng ngôn ngữ của họ, và chuyển vấn đề thật sự đến lễ tân.",
+      headline: "Trả lời mọi khách ngay lập tức, và giảm tải cho lễ tân.",
       pains: ["Nhân viên ngập trong câu hỏi của khách bằng ba ngôn ngữ", "Dữ liệu doanh thu phân tán qua nhiều kênh", "Phản ứng chậm với thay đổi công suất phòng"],
       builds: [
         { title: "Quầy AI cho khách", body: "Trả lời khách trên LINE, WeChat và web, bằng tiếng Thái, tiếng Anh và tiếng Trung, dựa trên chính sách của bạn." },
@@ -75,8 +76,8 @@ export const vi: Content = {
       slug: "travel",
       name: "Đại lý du lịch",
       forTitle: "Dành cho đại lý du lịch.",
-      short: "AI trả lời yêu cầu và lập báo giá.",
-      headline: "Biến mọi yêu cầu thành câu trả lời nhanh và chính xác.",
+      short: "Đọc mọi yêu cầu và lập báo giá sẵn sàng gửi trong vài phút.",
+      headline: "Biến mọi yêu cầu thành báo giá, trong vài phút.",
       pains: ["Trả lời cùng một câu hỏi cả ngày", "Lập báo giá mất hàng giờ", "Khách tiềm năng bị bỏ lỡ giữa các cuộc chat"],
       builds: [
         { title: "AI tư vấn", body: "Trả lời khách chính xác dựa trên gói tour, quy định và câu hỏi thường gặp của bạn, trên LINE và WeChat." },
@@ -89,8 +90,8 @@ export const vi: Content = {
       slug: "restaurants",
       name: "Chuỗi nhà hàng nhượng quyền",
       forTitle: "Dành cho chuỗi nhà hàng nhượng quyền.",
-      short: "Mọi chi nhánh được so sánh, mỗi sáng.",
-      headline: "Mọi chi nhánh, được so sánh và giải thích, mỗi sáng.",
+      short: "So sánh mọi chi nhánh mỗi sáng và cho từng quản lý biết một việc cần xử lý hôm nay.",
+      headline: "Một việc cần xử lý hôm nay, cho mỗi chi nhánh.",
       pains: ["Báo cáo chi nhánh đến với nhiều định dạng khác nhau", "Chi phí nguyên liệu tăng mà không ai để ý", "Không có cách nhanh để so sánh chi nhánh"],
       builds: [
         { title: "Màn hình chỉ huy chi nhánh", body: "Doanh số, lượng khách và chi phí nguyên liệu từng chi nhánh, đặt cạnh nhau." },
@@ -99,13 +100,27 @@ export const vi: Content = {
       ],
       metrics: ["Doanh số / chi nhánh", "% chi phí nguyên liệu", "Số hóa đơn", "Hóa đơn TB"],
     },
+    {
+      slug: "importers",
+      name: "Nhà nhập khẩu & xuất khẩu",
+      forTitle: "Dành cho nhà nhập khẩu & xuất khẩu.",
+      short: "Gắn từng sản phẩm với mã hải quan, thuế và khách hàng, đồng thời chuẩn bị sẵn chứng từ.",
+      headline: "Mã hải quan, thuế và chứng từ của mọi lô hàng, sẵn sàng để kiểm tra.",
+      pains: ["Phải tra lại mã hải quan cho từng lô hàng", "Tìm thấy chứng nhận xuất xứ quá muộn để hưởng mức thuế thấp hơn", "Gõ lại chứng từ vận chuyển từ PDF của nhà cung cấp"],
+      builds: [
+        { title: "Kiểm tra mã và thuế", body: "Đề xuất mã và thuế cho từng mặt hàng kèm nguồn, để nhân viên hải quan hoặc đại lý của bạn xác nhận." },
+        { title: "Theo dõi chứng nhận", body: "Ghép chứng nhận xuất xứ với lô hàng và yêu cầu nhà cung cấp bổ sung giấy tờ còn thiếu." },
+        { title: "Bản nháp chứng từ", body: "Chuẩn bị hóa đơn, phiếu đóng gói và hồ sơ hoàn thuế từ những dữ liệu bạn đã có." },
+      ],
+      metrics: ["Giờ / lô hàng", "Thuế đã nộp", "Chứng nhận", "Khai đúng hạn"],
+    },
   ],
 
   businessOffers: [
+    { title: "Agent quy trình", body: "Một việc từ đầu đến cuối, như đặt bổ sung hàng, nhắc thanh toán hoặc báo giá. AI chuẩn bị từng hành động, đội ngũ của bạn duyệt, và kết quả quay lại ERP." },
     { title: "Quầy khách hàng AI", body: "Trợ lý AI riêng trên LINE OA, WeChat và web, trả lời khách chính xác dựa trên tài liệu, giá và chính sách của chính bạn." },
-    { title: "Màn hình chỉ huy doanh nghiệp", body: "Dữ liệu rời rạc của bạn được kết nối thành một bảng điều khiển trực tiếp cho chủ và quản lý." },
     { title: "Bộ não tri thức", body: "SOP, hợp đồng và bảng giá của bạn có thể tra cứu được. Nhân viên hỏi bằng ngôn ngữ thường ngày và nhận câu trả lời đúng." },
-    { title: "Bản tin & Cảnh báo", body: "Tóm tắt AI hằng ngày về doanh nghiệp trên LINE, cùng cảnh báo ngay khi có sự cố." },
+    { title: "Một góc nhìn và bản tóm tắt hằng ngày", body: "Bạn cũng thấy mọi thứ ở một nơi: màn hình trực tiếp cho quản lý, tóm tắt buổi sáng trên LINE và cảnh báo khi có điều bất thường." },
   ],
 
   leaderDay: [
@@ -136,7 +151,7 @@ export const vi: Content = {
     "Dữ liệu doanh nghiệp của bạn không được dùng để huấn luyện mô hình AI",
     "Mã hóa khi truyền tải và khi lưu trữ",
     "Phân quyền theo vai trò: nhân viên chỉ thấy những gì họ cần",
-    "Nhật ký kiểm toán ghi lại ai đã truy cập gì, và khi nào",
+    "Mọi hành động đều được ghi lại: ai duyệt, khi nào và vì sao",
     "Dữ liệu cá nhân được giảm thiểu và che giấu trước khi AI xử lý",
     "Thỏa thuận xử lý dữ liệu phù hợp với PDPA của Thái Lan",
     "Hoàn trả hoặc xóa toàn bộ dữ liệu khi kết thúc hợp tác",
@@ -162,20 +177,18 @@ export const vi: Content = {
     hero: {
       status1: "Kỹ thuật AI triển khai tại chỗ",
       status2: "Riêng tư từ thiết kế · Phù hợp PDPA",
-      title: "AI làm việc bên trong doanh nghiệp của bạn.",
-      lead: "Chúng tôi làm việc cùng đội ngũ của bạn, kết nối dữ liệu rời rạc và xây dựng hệ thống AI riêng tư giúp chủ doanh nghiệp nhìn rõ và ra quyết định nhanh hơn.",
-      book: "Đặt lịch tư vấn",
+      title: "AI làm công việc hằng ngày cho bạn, trên hệ thống bạn đã có.",
+      lead: "Chúng tôi kết nối ERP, Excel và LINE của bạn, rồi đưa vào chạy một quy trình thực sự làm việc trong 2 đến 6 tuần. AI chuẩn bị từng hành động. Đội ngũ của bạn phê duyệt.",
+      book: "Kể cho chúng tôi một vấn đề",
       how: "Cách làm việc",
       core: "MỘT MÔ HÌNH CHO DOANH NGHIỆP CỦA BẠN",
       registered: "Công ty đăng ký tại Thái Lan",
+      assess: "Bắt đầu bằng đánh giá dữ liệu",
+      trust: ["Không đập đi làm lại", "Phù hợp với PDPA", "Trên đám mây hoặc tại văn phòng bạn"],
     },
-    problem: { eyebrow: "Vấn đề", title: "Hầu hết doanh nghiệp đều có dữ liệu. Gần như không ai nhìn thấy nó." },
-    paths: {
-      business: { num: "01 / CHO DOANH NGHIỆP", title: "Một lớp vận hành AI cho công ty bạn.", items: ["Một màn hình vận hành trực tiếp", "Quầy khách hàng AI trên LINE & WeChat", "Bản tin hằng ngày và cảnh báo"], foot: "Cho doanh nghiệp vừa và nhỏ 10–200 người" },
-      leaders: { num: "02 / CHO LÃNH ĐẠO", title: "Một AI agent cá nhân xây dựng quanh bạn.", items: ["Bản tin buổi sáng cho mọi doanh nghiệp của bạn", "Chuẩn bị họp và theo dõi sau họp", "Hỗ trợ ra quyết định từ dữ liệu của chính bạn"], foot: "Cho chủ doanh nghiệp & lãnh đạo cấp cao" },
-    },
-    industriesSection: { eyebrow: "Ngành", title: "Xây dựng theo cách ngành của bạn vận hành.", lead: "Doanh nghiệp vừa và nhỏ có hoạt động vận hành thực tế, và những chủ doanh nghiệp cần nhìn rõ chúng.", view: "Xem →" },
-    method: { eyebrow: "Cách làm việc", title: "Từ xưởng sản xuất đến màn hình của chủ doanh nghiệp.", step: "BƯỚC" },
+    problem: { eyebrow: "Vấn đề", title: "Đội ngũ của bạn mất hàng giờ chuyển dữ liệu giữa các hệ thống." },
+    industriesSection: { eyebrow: "Ngành", title: "Một việc, làm trọn cho bạn.", lead: "Mỗi ngành bắt đầu với một việc mà AI làm từ đầu đến cuối, và đội ngũ của bạn là người duyệt.", view: "Xem →" },
+    method: { eyebrow: "Cách làm việc", title: "Mỗi lần một quy trình. Chạy thật sau vài tuần, không phải vài tháng.", step: "BƯỚC" },
     founderUi: { eyebrow: "Lời nhắn từ nhà sáng lập", videoEyebrow: "Guidance Nexus · Tổng quan 1 phút", videoTitle: "Từ dữ liệu của bạn đến quyết định rõ ràng.", watch: "Xem tổng quan 1 phút", placeholder: "Thông điệp nhà sáng lập · video sắp ra mắt", photo: "ẢNH", analysisLink: "Xem cách phân tích hoạt động" },
     demo: {
       eyebrow: "Dùng thử", title: "Hỏi doanh nghiệp của bạn một câu.",
@@ -190,21 +203,21 @@ export const vi: Content = {
     },
     cta: {
       eyebrow: "Bắt đầu tại đây", title: "Hãy cho chúng tôi biết một vấn đề.",
-      lead: "Đặt một buổi Đánh giá Cơ hội AI miễn phí 45 phút. Chúng tôi sẽ chỉ ra AI phù hợp ở đâu trong doanh nghiệp của bạn và cần những gì. Không áp lực, không trình chiếu.",
+      lead: "Cuộc gọi đầu tiên 45 phút là miễn phí. Chúng tôi sẽ cho bạn biết AI có giải quyết được không và cần những dữ liệu xuất nào để đánh giá. Nếu không phù hợp, chúng tôi sẽ nói thẳng.",
       button: "Đặt lịch tư vấn",
     },
     business: {
-      eyebrow: "Cho Doanh nghiệp", title: "Một lớp vận hành AI cho công ty bạn.",
-      lead: "Dành cho doanh nghiệp vừa và nhỏ có vận hành thực tế: nhà máy, logistics, khách sạn, đại lý du lịch và chuỗi nhà hàng. Chúng tôi kết nối những gì bạn đang dùng và xây AI trên nền đó.",
+      eyebrow: "Cho Doanh nghiệp", title: "AI làm công việc hằng ngày, mỗi lần một quy trình.",
+      lead: "Dành cho doanh nghiệp vừa và nhỏ có vận hành thực tế. Chúng tôi kết nối những gì bạn đang dùng, xây AI trên nền đó, và đội ngũ của bạn vẫn nắm mọi quyết định.",
       indEyebrow: "Ngành", indTitle: "Nơi chúng tôi làm việc.",
     },
     engagement: {
       eyebrow: "Cách bắt đầu", title: "Bước nhỏ. Kết quả rõ ràng.",
-      lead: "Mọi dự án đều được báo giá sau buổi tư vấn, dựa trên phạm vi của bạn. Không có dự án không giới hạn.",
+      lead: "Mọi dự án đều được xác định phạm vi cùng bạn, sau cuộc gọi đầu tiên miễn phí và buổi đánh giá dữ liệu xuất của bạn. Bạn thấy toàn bộ phạm vi trước khi quyết định.",
       steps: [
         { t: "Tư vấn", b: "Buổi miễn phí 45 phút. Chúng tôi tìm hiểu doanh nghiệp của bạn và chỉ ra nơi AI phù hợp." },
-        { t: "Khám phá", b: "Một tuần tại chỗ với phạm vi cố định. Bạn nhận được bản đồ rõ ràng về vấn đề, dữ liệu và cơ hội." },
-        { t: "Xây dựng", b: "Dự án phạm vi cố định, thường 2–6 tuần, bàn giao một hệ thống hoạt động được." },
+        { t: "Đánh giá dữ liệu", b: "Chúng tôi đọc dữ liệu xuất của bạn và cho biết các con số nói gì, chúng tôi chắc chắn đến đâu và nên hành động ở đâu trước." },
+        { t: "Quy trình đầu tiên", b: "Một tuần cùng đội ngũ của bạn, sau đó một quy trình chạy thật trong 2 đến 6 tuần." },
         { t: "Guardian Care", b: "Giám sát, hỗ trợ và cải tiến hằng tháng khi doanh nghiệp của bạn phát triển." },
       ],
     },
@@ -220,7 +233,7 @@ export const vi: Content = {
     how: {
       eyebrow: "Cách làm việc", title: "Chúng tôi không bán phần mềm. Chúng tôi cử kỹ sư.",
       lead: "Triển khai tại chỗ nghĩa là chúng tôi làm việc bên trong hoạt động của bạn, không phải từ xa. Chúng tôi tìm ra vấn đề thực sự trước, rồi xây hệ thống theo đúng cách doanh nghiệp bạn vận hành.",
-      video: { eyebrow: "Bước 03 · Phân tích đầu tiên diễn ra thế nào", title: "Xem Guidance Nexus đọc dữ liệu của một công ty.", lead: "Một lần chạy thật trên công ty mẫu: nhập và kiểm tra từng tệp, nối dữ liệu giữa các phòng ban, rồi đo lường và giải thích kết quả.", watch: "Xem hướng dẫn 85 giây" },
+      video: { eyebrow: "Bước 00 · Buổi đánh giá diễn ra thế nào", title: "Xem Guidance Nexus đọc dữ liệu của một công ty.", lead: "Một lần chạy thật trên công ty mẫu: nhập và kiểm tra từng tệp, nối dữ liệu giữa các phòng ban, rồi đo lường và giải thích kết quả.", watch: "Xem hướng dẫn 85 giây" },
       principles: [
         { t: "Tại hiện trường, không phải trên slide", b: "Chúng tôi ngồi cùng những người trực tiếp làm việc, vì đó là nơi có vấn đề thực sự." },
         { t: "Dùng những gì bạn có", b: "Excel, LINE, ERP, POS của bạn. Chúng tôi kết nối chứ không thay thế." },
@@ -280,12 +293,12 @@ export const vi: Content = {
       factBaseV: "Thái Lan",
       factEmail: "Email",
       eyebrow: "Giới thiệu", title: "Một đội nhỏ làm việc như kỹ sư của chính bạn.",
-      lead: "Guidance Innovation là công ty kỹ thuật AI triển khai tại chỗ. Bạn làm việc trực tiếp với kỹ sư xây dựng hệ thống của mình, từ cuộc trò chuyện đầu tiên đến mọi lần cập nhật sau đó.",
+      lead: "Guidance Innovations là công ty kỹ thuật AI triển khai tại chỗ. Bạn làm việc trực tiếp với kỹ sư xây dựng hệ thống của mình, từ cuộc trò chuyện đầu tiên đến mọi lần cập nhật sau đó.",
       bringEyebrow: "Chúng tôi mang đến", bringTitle: "Bắt tay làm, từ đầu đến cuối.",
     },
     consult: {
       phone: "Số điện thoại hoặc LINE ID",
-      consent: "Tôi đồng ý để Guidance Innovation sử dụng các thông tin này để liên hệ với tôi về yêu cầu này, theo",
+      consent: "Tôi đồng ý để Guidance Innovations sử dụng các thông tin này để liên hệ với tôi về yêu cầu này, theo",
       consentEnd: ".",
       privacy: "chính sách bảo mật",
       sending: "Đang gửi…",
@@ -298,14 +311,14 @@ export const vi: Content = {
       next: [
         { t: "Phản hồi trong một ngày làm việc", b: "Qua email hoặc WhatsApp, để hẹn thời gian phù hợp với bạn." },
         { t: "Buổi trao đổi miễn phí 45 phút", b: "Trực tuyến hoặc tại văn phòng của bạn. Chúng tôi tìm hiểu cách doanh nghiệp vận hành và chỉ ra nơi AI có thể giúp. Không áp lực, không trình chiếu." },
-        { t: "Xem trước dữ liệu của bạn", b: "Chúng tôi chạy dữ liệu bạn có thể chia sẻ trong môi trường phát triển của mình và gửi bạn báo cáo đánh giá ban đầu: tổng quan và những điểm cần cải thiện." },
-        { t: "Đề xuất rõ ràng, nếu phù hợp", b: "Phạm vi và tiến độ cố định để xây dựng hệ thống của bạn, với giá phát triển một lần và phí Guardian Care hằng tháng. Bạn quyết định có tiếp tục hay không." },
+        { t: "Xem trước dữ liệu của bạn", b: "Gửi những dữ liệu xuất bạn có thể chia sẻ. Chúng tôi xử lý bằng Guidance Nexus trên máy của chính mình và gửi bạn báo cáo ban đầu." },
+        { t: "Đề xuất rõ ràng, nếu phù hợp", b: "Phạm vi, tiến độ và giá của quy trình đầu tiên, thống nhất trước khi bắt đầu. Bạn quyết định có tiếp tục hay không." },
       ],
       eyebrow: "Đặt lịch tư vấn", title: "Hãy cho chúng tôi biết một vấn đề.",
       lead: "Buổi Đánh giá Cơ hội AI miễn phí 45 phút. Chúng tôi sẽ tìm hiểu cách doanh nghiệp bạn vận hành và chỉ ra nơi AI có thể tiết kiệm thời gian và chi phí. Báo giá được gửi sau khi chúng tôi hiểu phạm vi của bạn.",
       direct: "Hoặc liên hệ trực tiếp", thanks: "Cảm ơn bạn.", thanksLead: "Chúng tôi sẽ phản hồi trong vòng một ngày làm việc.",
       name: "Họ tên", company: "Công ty", contact: "Email", interest: "Tôi quan tâm đến",
-      interestOpts: ["Cho Doanh nghiệp", "Cho Lãnh đạo (agent cá nhân)", "Chưa chắc"],
+      interestOpts: ["Đánh giá dữ liệu", "Quy trình đầu tiên cho doanh nghiệp", "Agent cá nhân cho lãnh đạo", "Chưa chắc"],
       industry: "Ngành", other: "Khác", problem: "Mảng kinh doanh bạn muốn cải thiện nhất", problemHint: "vd: kiểm kho, theo dõi giao hàng, trả lời khách, báo cáo chi nhánh", business: "Giới thiệu về doanh nghiệp của bạn", businessHint: "Bạn kinh doanh gì, quy mô đội ngũ, số chi nhánh và các hệ thống đang dùng.", submit: "Gửi yêu cầu",
     },
     notFound: { title: "Trang này không tồn tại.", lead: "Quay về trang chủ.", button: "Về trang chủ" },
@@ -313,11 +326,14 @@ export const vi: Content = {
       eyebrow: "Câu hỏi thường gặp",
       title: "Những điều chủ doanh nghiệp thường hỏi.",
       items: [
-        { q: "Chi phí là bao nhiêu?", a: "Buổi tư vấn đầu tiên miễn phí. Sau đó, mỗi dự án đều được báo giá theo phạm vi cố định với mức giá rõ ràng, dựa trên nhu cầu của bạn. Không có dự án kéo dài vô hạn." },
-        { q: "Bao lâu thì thấy kết quả?", a: "Giai đoạn Discovery mất một tuần tại chỗ. Hệ thống hoạt động đầu tiên thường được bàn giao trong 2 đến 6 tuần, tùy phạm vi." },
-        { q: "Có phải thay phần mềm hiện tại không?", a: "Không. Chúng tôi kết nối những gì bạn đang dùng, như Excel, LINE, ERP, kế toán và POS, rồi xây AI trên nền đó." },
-        { q: "Chúng tôi có cần đội IT riêng không?", a: "Không. Chúng tôi xây dựng hệ thống và, với Guardian Care, giám sát và cải thiện hằng tháng. Đội ngũ của bạn chỉ cần sử dụng." },
+        { q: "Có phải thay ERP hay phần mềm nào khác không?", a: "Không. Chúng tôi làm việc trên nền những gì bạn đang dùng, như ERP, Excel, LINE, kế toán và POS, và ghi kết quả đã duyệt trở lại đó." },
+        { q: "Bạn cần gì từ chúng tôi để bắt đầu?", a: "Dữ liệu xuất từ hệ thống bạn đang dùng, dạng CSV hoặc Excel. Chúng tôi đánh giá trước và cho bạn xem kết quả trước khi xây bất cứ thứ gì." },
+        { q: "Nếu AI làm sai thì sao?", a: "Ban đầu, con người duyệt từng hành động trước khi nó được thực hiện. Các chỉnh sửa được ghi lại kèm lý do, và những chỉnh sửa lặp lại trở thành quy tắc." },
+        { q: "Bao lâu thì thấy kết quả?", a: "Quy trình đầu tiên thường chạy thật trong 2 đến 6 tuần, tùy dữ liệu và phạm vi." },
+        { q: "Chi phí là bao nhiêu?", a: "Cuộc gọi đầu tiên miễn phí. Chúng tôi thống nhất giá cùng bạn sau buổi đánh giá dữ liệu, khi đã rõ quy trình, dữ liệu và cách triển khai. Bạn thấy toàn bộ phạm vi trước khi quyết định." },
         { q: "Dữ liệu có an toàn không? Có bị dùng để huấn luyện AI không?", a: "Dữ liệu vẫn là của bạn và không được dùng để huấn luyện mô hình AI. Bạn chọn triển khai Private, Hybrid hoặc Managed, và mọi dự án đều có thỏa thuận xử lý dữ liệu phù hợp với PDPA." },
+        { q: "Ai sở hữu những gì các bạn xây?", a: "Bạn. Dữ liệu và hệ thống chúng tôi xây cho bạn đều thuộc về bạn, gồm cả quy tắc, nhật ký quyết định và tài liệu." },
+        { q: "Chúng tôi có cần đội IT riêng không?", a: "Không. Chúng tôi xây dựng hệ thống và, với Guardian Care, giám sát và cải thiện hằng tháng. Đội ngũ của bạn chỉ cần sử dụng." },
         { q: "Hỗ trợ những ngôn ngữ nào?", a: "Hệ thống AI của chúng tôi trả lời bằng tiếng Thái, tiếng Anh và tiếng Trung, để nhân viên và khách hàng dùng ngôn ngữ họ quen thuộc." },
       ],
     },

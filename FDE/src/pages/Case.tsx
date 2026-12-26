@@ -3,6 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { caseContent, type CaseStudy, type CaseUi } from "../cases";
 import { useLang } from "../i18n";
 import { reducedMotion } from "../motion";
+import { siteContent } from "../site";
 
 /** True once the element has scrolled into view (stays true). */
 export function useInView<T extends Element>(ref: RefObject<T>, margin = "0px 0px -15% 0px") {
@@ -19,13 +20,13 @@ export function useInView<T extends Element>(ref: RefObject<T>, margin = "0px 0p
 const fmt = (n: number, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export function CountUp({ to, decimals = 0, start }: { to: number; decimals?: number; start: boolean }) {
-  const [v, setV] = useState(reducedMotion() ? to : 0);
+  const [v, setV] = useState(to); // the real figure, unless it is counting
   useEffect(() => {
-    if (!start || reducedMotion()) { if (start) setV(to); return; }
+    if (!start || reducedMotion()) return;
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1400);
+      const p = Math.min(1, Math.max(0, (t - t0) / 1400));
       setV(to * (1 - Math.pow(1 - p, 3)));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
@@ -52,7 +53,7 @@ function Stats({ cs }: { cs: CaseStudy }) {
 
 /**
  * The deployment told as one picture that rebuilds itself per step:
- * scattered sources → connected to one model → model entities → owner outputs → guarded.
+ * scattered sources → connected in one map → the workflow and its outputs → learning → expanding.
  */
 function FlowViz({ cs, step, ui }: { cs: CaseStudy; step: number; ui: CaseUi }) {
   const scattered = [[230, 60], [470, 85], [340, 165], [560, 245], [250, 305], [430, 375], [600, 135], [215, 205]];
@@ -70,10 +71,10 @@ function FlowViz({ cs, step, ui }: { cs: CaseStudy; step: number; ui: CaseUi }) 
   const ease = "transform .9s cubic-bezier(.7,0,.2,1), opacity .6s";
   return (
     <svg viewBox="0 0 650 420" className="flow-viz" aria-hidden>
-      {step >= 4 && <rect className="fv-fade" x="8" y="10" width="634" height="400" fill="none" stroke="var(--accent)" strokeDasharray="5 7" />}
-      {step >= 4 && <text className="fv-fade fv-label" x="22" y="34" fill="var(--accent)">{ui.guard}</text>}
+      {step >= 3 && <rect className="fv-fade" x="8" y="10" width="634" height="400" fill="none" stroke="var(--accent)" strokeDasharray="5 7" />}
+      {step >= 3 && <text className="fv-fade fv-label" x="22" y="34" fill="var(--accent)">{ui.guard}</text>}
       {step >= 1 && src.map((s) => <line key={`l${s.label}`} className="fv-fade" x1={s.x} y1={s.y} x2={hub.x} y2={hub.y} stroke="currentColor" strokeOpacity=".22" />)}
-      {step >= 3 && out.map((o) => <line key={`o${o.label}`} className="fv-fade fv-flow" x1={hub.x} y1={hub.y} x2={o.x} y2={o.y} stroke="var(--accent)" strokeOpacity=".7" />)}
+      {step >= 2 && out.map((o) => <line key={`o${o.label}`} className="fv-fade fv-flow" x1={hub.x} y1={hub.y} x2={o.x} y2={o.y} stroke="var(--accent)" strokeOpacity=".7" />)}
       {src.map((s) => (
         <g key={s.label} style={{ transform: `translate(${s.x}px, ${s.y}px)`, transition: ease }}>
           <rect x="-5" y="-5" width="10" height="10" fill={step === 0 ? "var(--accent)" : "currentColor"} className={step === 0 ? "fv-pulse" : ""} />
@@ -87,14 +88,14 @@ function FlowViz({ cs, step, ui }: { cs: CaseStudy; step: number; ui: CaseUi }) 
           <text className="fv-label" x={hub.x} y={hub.y + 118} textAnchor="middle" fill="currentColor" fillOpacity=".6">{ui.oneModel}</text>
         </g>
       )}
-      {step >= 2 && ent.map((e) => (
+      {step >= 1 && ent.map((e) => (
         <g key={e.label} className="fv-fade">
           <line x1={hub.x} y1={hub.y} x2={e.x} y2={e.y} stroke="var(--accent)" strokeOpacity=".35" />
           <circle cx={e.x} cy={e.y} r="4" fill="currentColor" />
           <text className="fv-label fv-small" x={e.x} y={e.y - 11} textAnchor="middle" fill="currentColor" fillOpacity=".8">{e.label}</text>
         </g>
       ))}
-      {step >= 3 && out.map((o) => (
+      {step >= 2 && out.map((o) => (
         <g key={o.label} className="fv-fade">
           <rect x={o.x - 6} y={o.y - 6} width="12" height="12" fill="none" stroke="var(--accent)" />
           <text className="fv-label" x={o.x + 14} y={o.y + 4} fill="currentColor">{o.label}</text>
@@ -228,10 +229,22 @@ function Brief({ cs, ui }: { cs: CaseStudy; ui: CaseUi }) {
 
 /** The full case study for one industry, shown at the bottom of that industry's page (#case). */
 export function CaseStory({ slug }: { slug: string }) {
-  const { lang } = useLang();
+  const { lang, c } = useLang();
+  const { caseSteps } = siteContent(lang);
   const { ui, cases } = caseContent(lang);
-  const cs = cases.find((x) => x.slug === slug);
-  if (!cs) return null;
+  const found = cases.find((x) => x.slug === slug);
+  if (!found) return null;
+  // The case texts were written as discover, connect, model, decide, guard. Tell them in the method's own
+  // steps: embed, connect (map included), automate with approval, learn, expand.
+  const [embed, connect, model, automate, learn] = found.steps;
+  const steps = [
+    embed,
+    { ...connect, did: `${connect.did} ${model.did}`, artifact: model.artifact },
+    { ...automate, did: `${automate.did} ${caseSteps.approve}` },
+    learn,
+    { ...learn, did: caseSteps.expand, artifact: caseSteps.expandArtifact },
+  ].map((s, i) => ({ ...s, name: c.method[i + 1].name, when: c.method[i + 1].time }));
+  const cs = { ...found, steps };
   return (
     <div id="case">
       <section className="section">
