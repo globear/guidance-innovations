@@ -272,9 +272,9 @@ export const ms: Content = {
       certsEyebrow: "Kelayakan",
       certsTitle: "Dilatih dan diperakui oleh syarikat yang membina AI.",
       fieldEyebrow: "Di lapangan",
-      fieldTitle: "Sebahagian daripada komuniti AI dan pembina di Bangkok.",
+      fieldTitle: "Sebahagian daripada komuniti AI dan pembina.",
       field: [
-        "Sesi membina secara langsung, Cursor Bangkok",
+        "Sesi membina secara langsung",
         "Membina bersama komuniti pembangun Cursor",
         "Membina bersama komuniti Cursor Bangkok",
         "Bersama pembina dan penceramah, Cursor Bangkok",

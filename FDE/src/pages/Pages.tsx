@@ -371,7 +371,6 @@ export function About() {
                   {ev.photos.map((p, i) => (
                     <figure key={p}>
                       <img src={`/images/field/${p}.webp`} alt={t.field[first + i]} loading="lazy" decoding="async" />
-                      <figcaption>{t.field[first + i]}</figcaption>
                     </figure>
                   ))}
                 </div>

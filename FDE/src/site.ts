@@ -15,6 +15,7 @@ export type SiteText = {
   nav: { system: string; assessment: string };
   stage: { aria: string; hint: string; labels: Record<LabelId, string>; panel: PanelText };
   contrast: { eyebrow: string; title: string; lead: string; a: string; b: string; rows: [string, string][] };
+  model: { pause: string; play: string };
   story: { eyebrow: string; title: string; lead: string; erp: string; example: string; steps: { name: string; title: string; body: string; erp: string; trace: string }[]; link: string };
   assess: { eyebrow: string; title: string; lead: string; steps: TB[]; honesty: string; button: string; more: string };
   loop: { eyebrow: string; title: string; lead: string; tag: string; item: string; from: string; to: string; reason: string; ask: string; rule: string; yes: string; saved: string; steps: string[] };
@@ -75,6 +76,7 @@ const en: SiteText = {
       ["Settings are fixed at go-live and rarely revisited", "Your team's corrections become approved rules, every week"],
     ],
   },
+  model: { pause: "Pause the model", play: "Play the model" },
   story: {
     eyebrow: "How the system works", title: "From a row in your ERP to a finished action.",
     lead: "Follow one reorder through the whole system, from the stock figure to the purchase order.",

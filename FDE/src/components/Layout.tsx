@@ -12,6 +12,7 @@ export default function Layout() {
   const t = c.ui;
   const site = siteContent(lang);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const curtain = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -27,11 +28,14 @@ export default function Layout() {
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      setPastHero(window.scrollY > (document.querySelector<HTMLElement>(".mq-hero")?.offsetHeight ?? 0) - 68);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Route change: jump to top and lift an accent curtain off the new page.
   useLayoutEffect(() => {
@@ -61,7 +65,7 @@ export default function Layout() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? "scrolled" : ""}`}>
+      <header className={`nav ${scrolled ? "scrolled" : ""} ${pathname === "/" && !pastHero && !open ? "paper" : ""}`}>
         <div className="wrap">
           <Link to="/" className="brand" aria-label={brand.name}>
             <img src="/logo.png" alt="" />

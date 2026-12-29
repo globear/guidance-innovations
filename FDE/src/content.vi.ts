@@ -272,9 +272,9 @@ export const vi: Content = {
       certsEyebrow: "Chứng chỉ",
       certsTitle: "Được đào tạo và chứng nhận bởi các công ty xây dựng AI.",
       fieldEyebrow: "Hoạt động cộng đồng",
-      fieldTitle: "Một phần của cộng đồng AI và nhà phát triển tại Bangkok.",
+      fieldTitle: "Một phần của cộng đồng AI và nhà phát triển.",
       field: [
-        "Phiên thực hành xây dựng, Cursor Bangkok",
+        "Phiên thực hành xây dựng",
         "Cùng xây dựng với cộng đồng nhà phát triển Cursor",
         "Cùng lập trình với cộng đồng Cursor Bangkok",
         "Cùng các diễn giả và nhà phát triển, Cursor Bangkok",

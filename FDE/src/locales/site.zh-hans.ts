@@ -30,6 +30,7 @@ export const zhHansSite: SiteText = {
       ["上线时设定好，之后很少再调整", "团队的更正每周变成经批准的规则"],
     ],
   },
+  model: { pause: "暂停模型", play: "播放模型" },
   story: {
     eyebrow: "系统如何运作", title: "从 ERP 里的一行数据，到一个完成的操作。",
     lead: "跟随一次补货走完整个系统，从库存数字到采购订单。",

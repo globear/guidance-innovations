@@ -23,9 +23,9 @@ export const media = {
 // Team, in the same order as ui.about.team (roles and skills are translated there).
 export const teamMembers = ["Reed", "Denis", "Best", "Ye"];
 
-// Photos from community events. The three cursor-bkk photos of Reed are cut from the camera originals. Captions are in each language's ui.about.field, in this
-// order: the founder photo first, then the gallery from top to bottom.
-export const founderPhoto = "/images/field/cursor-bkk-floor.webp";
+// Photos from community events. Their texts are in each language's ui.about.field, in this
+// order: the founder photo first (shown as its caption), then the gallery from top to bottom (alt text only).
+export const founderPhoto = "/images/field/reed-builder-session.webp";
 export const fieldEvents = [
   { name: "Cursor community, Bangkok", photos: ["cursor-meetup", "cursor-bkk-builders", "cursor-bkk-speaker", "cursor-bkk-talk"] },
   { name: "Brew & Build, Bangkok", photos: ["brew-build-emsphere", "brew-build-tdp"] },
@@ -361,9 +361,9 @@ export const en = {
       certsEyebrow: "Credentials",
       certsTitle: "Trained and certified by the companies building AI.",
       fieldEyebrow: "In the field",
-      fieldTitle: "Part of Bangkok's AI and builder community.",
+      fieldTitle: "Part of the AI and builder community.",
       field: [
-        "Hands-on builder session, Cursor Bangkok",
+        "Hands-on builder session",
         "Building with the Cursor developer community",
         "Pair-building with the Cursor Bangkok community",
         "With builders and speakers, Cursor Bangkok",

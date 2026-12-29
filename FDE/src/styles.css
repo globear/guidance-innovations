@@ -115,7 +115,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mobile-menu.open { transform: none; }
 .mobile-menu a { font-size: 36px; letter-spacing: -.02em; border-bottom: 1px solid var(--line); padding: 10px 0; }
 .nav-links a, .brand, .nav-cta { white-space: nowrap; }
-@media (max-width: 1260px) { .nav-links { gap: 18px; letter-spacing: .05em; } }
+@media (max-width: 1360px) { .nav-links { gap: 18px; letter-spacing: .05em; } }
+@media (max-width: 1250px) { .nav-links { gap: 14px; font-size: 11px; letter-spacing: .03em; } }
 @media (max-width: 1400px) { html[lang="vi"] .nav-links, html[lang="ms"] .nav-links { gap: 16px; font-size: 11px; letter-spacing: .03em; } }
 @media (max-width: 1180px) {
   .nav-links, .nav-cta { display: none; }
@@ -521,7 +522,7 @@ html[lang^="zh"] .df-tabs button, html[lang^="zh"] .df-zlabel, html[lang^="zh"] 
 .field-grid figure:nth-child(4n+2), .field-grid figure:nth-child(4n+3) { grid-column: span 5; }
 .field-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
 .field-grid figure:hover img { transform: scale(1.03); }
-.field-grid figcaption, .lead-member figcaption {
+.lead-member figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 16px 14px;
   font-size: 14px; line-height: 1.4; color: var(--paper);
   background: linear-gradient(transparent, rgba(10,10,11,.88));
@@ -1438,3 +1439,62 @@ html[lang^="zh"] .hero-title, html[lang^="zh"] .sys-copy .h1 { font-size: clamp(
 html[lang="vi"] .hero-title, html[lang="ms"] .hero-title, html[lang="vi"] .sys-copy .h1, html[lang="ms"] .sys-copy .h1 { font-size: clamp(36px, 4.1vw, 64px); max-width: 13em; }
 html[lang="th"] .story-steps .h2, html[lang^="zh"] .story-steps .h2 { font-size: clamp(26px, 2.6vw, 40px); }
 .method > div > .h2 { font-size: clamp(30px, 3.2vw, 48px); margin: 20px 0 28px; }
+
+/* ---------- home hero: layout and step bar (src/hero/hero.css makes it dark) ---------- */
+.nav.paper { --fg: var(--ink); --muted: #5f5f5a; --line: rgba(10,10,11,.12); color: var(--ink); }
+.nav.paper.scrolled { background: rgba(228,227,220,.94); }
+.nav.paper .brand img { filter: invert(1); }
+.mq-hero { position: relative; overflow: hidden; padding: 104px 0 28px; background: var(--paper-2); }
+.mq-hero .wrap { position: relative; display: grid; gap: 28px; }
+.mq-stage { position: relative; height: 98vw; max-height: 720px; }
+.mq-stage canvas { display: block; width: 100%; height: 100%; }
+.mq-copy .lead { margin: 24px 0 28px; max-width: 480px; color: #4a4a46; }
+.mq-say { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.mq-say > div { display: grid; flex: 1; }
+.mq-say p { grid-area: 1 / 1; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.4; color: #4a4a46; opacity: 0; visibility: hidden; transition: opacity .25s ease; }
+.mq-say p.on { opacity: 1; visibility: visible; }
+.mq-say b { font-weight: 600; color: var(--ink); margin-right: .35em; }
+.mq-pause { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); transition: background-color .2s; }
+.mq-pause:hover { background: var(--paper); }
+.mq-pause svg { width: 16px; height: 16px; fill: currentColor; }
+.mq-bar ol { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.mq-bar li button { width: 100%; min-height: 44px; padding: 12px 0 0; display: grid; align-content: start; gap: 9px; text-align: left; font-size: 15px; line-height: 1.25; color: #5f5f5a; transition: color .2s; }
+.mq-bar li button > i { display: block; height: 3px; background: rgba(10,10,11,.16); transition: background-color .2s; }
+.mq-bar li button > i > i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.mq-bar li button:hover { color: var(--ink); }
+.mq-bar li button:hover > i { background: rgba(10,10,11,.4); }
+.mq-bar li button[aria-current] { color: var(--ink); font-weight: 600; }
+.mq-hero button:focus-visible, .mq-hero a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mq-hero .hero-legal { margin-top: 0; padding-top: 0; border-top: 0; }
+.mq-sample { margin-left: auto; }
+@media (max-width: 699px) { .mq-bar li span { display: none; } .mq-sample { margin-left: 0; } }
+@media (max-width: 999px) {
+  /* Text, then the model, then the steps. */
+  .mq-hero { display: grid; }
+  .mq-hero .wrap { display: contents; }
+  .mq-hero .wrap > * { margin-inline: var(--gutter); }
+  .mq-copy { order: 1; } .mq-stage { order: 2; margin-top: 16px; } .mq-bar { order: 3; } .mq-hero .hero-legal { order: 4; margin-top: 20px; }
+}
+@media (min-width: 1000px) {
+  .mq-hero { min-height: 100svh; display: grid; padding: 92px 0 22px; }
+  .mq-hero .wrap { grid-template-rows: minmax(0, 1fr) auto auto; gap: 18px; pointer-events: none; }
+  .mq-hero .wrap a, .mq-bar { pointer-events: auto; }
+  .mq-stage { position: absolute; inset: 0; height: auto; max-height: none; }
+  .mq-copy { align-self: center; }
+  .mq-hero .hero-title { font-size: clamp(42px, 4.6vw, 76px); }
+  html[lang="vi"] .mq-hero .hero-title, html[lang="ms"] .mq-hero .hero-title { max-width: 10.5em; }
+  html[lang="vi"] .mq-copy .hero-actions, html[lang="ms"] .mq-copy .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 1000px) and (max-width: 1180px) { .mq-copy .hero-actions { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 1000px) and (max-height: 780px) {
+  .mq-hero { padding: 80px 0 14px; }
+  .mq-hero .wrap { gap: 12px; }
+  html[lang] .mq-hero .hero-title { font-size: clamp(38px, 4vw, 54px); }
+  .mq-copy .lead { margin: 16px 0 20px; font-size: 18px; }
+}
+@media (min-width: 1000px) and (max-height: 880px) {
+  html[lang="vi"] .mq-hero .hero-title, html[lang="ms"] .mq-hero .hero-title { font-size: clamp(34px, 3.3vw, 44px); max-width: 12.5em; }
+  html[lang="vi"] .mq-copy .lead, html[lang="ms"] .mq-copy .lead { margin: 12px 0 14px; font-size: 17px; }
+  html[lang="vi"] .mq-copy .btn, html[lang="ms"] .mq-copy .btn { padding-block: 12px; }
+  html[lang="vi"] .mq-copy .hero-actions, html[lang="ms"] .mq-copy .hero-actions { gap: 8px; }
+}

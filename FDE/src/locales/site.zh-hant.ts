@@ -30,6 +30,7 @@ export const zhHantSite: SiteText = {
       ["上線時設定好，之後很少再調整", "團隊的更正每週變成經核准的規則"],
     ],
   },
+  model: { pause: "暫停模型", play: "播放模型" },
   story: {
     eyebrow: "系統如何運作", title: "從 ERP 裡的一列資料，到一個完成的動作。",
     lead: "跟著一次補貨走完整個系統，從庫存數字到採購單。",

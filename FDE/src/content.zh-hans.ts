@@ -272,9 +272,9 @@ export const zhHans: Content = {
       certsEyebrow: "认证",
       certsTitle: "由打造 AI 的公司培训并认证。",
       fieldEyebrow: "活跃在一线",
-      fieldTitle: "曼谷 AI 与开发者社区的一员。",
+      fieldTitle: "AI 与开发者社区的一员。",
       field: [
-        "Cursor Bangkok 现场实战交流",
+        "现场实战交流",
         "与 Cursor 开发者社区一起动手构建",
         "与 Cursor Bangkok 开发者结对构建",
         "与 Cursor Bangkok 讲者及开发者交流",

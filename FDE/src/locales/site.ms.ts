@@ -30,6 +30,7 @@ export const msSite: SiteText = {
       ["Tetapan dibuat sekali dan jarang disemak", "Pembetulan pasukan anda menjadi peraturan yang diluluskan, setiap minggu"],
     ],
   },
+  model: { pause: "Jeda model", play: "Mainkan model" },
   story: {
     eyebrow: "Bagaimana sistem berfungsi", title: "Daripada satu baris dalam ERP kepada tindakan yang selesai.",
     lead: "Ikuti satu pesanan semula melalui seluruh sistem, daripada angka stok hingga pesanan belian.",

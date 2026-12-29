@@ -170,7 +170,7 @@ list row padding 14–28px; button group gap 12px. Large gaps use `clamp()` so t
 | ≤ 700–760px | Forms go to one column; photo shades switch to a vertical gradient; small dashboards go 2-up. |
 | ≤ 480px | Smallest tweaks (dashboard 2-up, hide optional hints). |
 
-Pinned "scrollytelling" only runs when `(min-width: 1024px) and (min-height: 760px)`. Below that,
+Pinned "scrollytelling" (except the home hero, §6) only runs when `(min-width: 1024px) and (min-height: 760px)`. Below that,
 use tap-to-switch tabs. Every page must work at 375px wide with no sideways scroll.
 
 ---
@@ -271,13 +271,30 @@ be seen).
   lighting effects, no perspective tricks. Labels are HTML, mono, in the visitor's language.
 - **Views:** 0–6 are the seven story steps, 7 (`OVERVIEW`) shows everything. Change the camera by
   passing `view`; don't build a second scene.
-- **Hero:** the model is full size and runs to the right edge. The layers start folded together and spring
-  open once when first seen (`unfold`). On wide screens (1000px and up) the headline runs over the model's
-  left edge, on a soft dark shade so it stays readable, and the text block is centred vertically.
-- **Where:** home hero (≥ 1000px; tablets get the network drawing, phones the photo), the home story,
+- **Where:** the home story,
   `/system` and `/data-assessment`.
 - **Rules:** it draws only while on screen, renders one still frame with reduced motion, and falls
   back to a flat SVG without WebGL. Its text must also exist on the page as normal text.
+
+### Home hero: from files to one answer (`src/hero/`)
+What a business owner should understand: your data is spread over many files and departments, we connect it,
+and you get one clear page to approve. Five steps: **Data → Departments → Connection → Company → Result**.
+- **Files:** `HeroStory.tsx` (page, step bar, scrolling), `files.ts` (three.js scene, loaded after the text is
+  readable), `copy.ts` (all words, six languages), `hero.css`. The layout comes from `.mq-*` in `styles.css`.
+- **Look:** off-white lines and dark file sheets on `--ink`; systems are light tiles with an icon. Orange is only
+  for what belongs together, the line that connects it, and the decision. The company is one small, plain office
+  block. Keep the scene simple: no extra layers, no second building.
+- **Result card (`.hs-page`):** the only frosted glass on the site. White text on clear, blurred glass, with the
+  dimmed company behind it. Text must stay easy to read; if in doubt, darken what is behind the glass.
+- **Motion:** plays by itself in a loop of about 24 seconds. Speed is `SPEED` in `files.ts`. Always keep the
+  pause button and the step bar (`.mq-bar`). The mouse turns the scene slightly.
+- **Scrolling:** the hero stays in place and one scroll moves one step, forwards or back; the scroll after Result
+  goes on to the next section. Swipes stop at each step (`.hs-stop`). This is the only place that takes over
+  scrolling, and the only pinned part that also works on phones.
+- **Words:** a made-up order, never client names or real client data. A person always approves. The page says
+  "Example · sample data".
+- **Rules:** draws only while on screen. With reduced motion there is no pinning, and each step shows its last
+  picture. Without WebGL the finished card is shown as a still, and the page scrolls normally.
 
 ### Comparison (`.vs`), workflow (`.flowline`), trust steps (`.ladder`)
 Two-column comparison with our side ruled in orange; six numbered cells for one workflow (starts
@@ -322,7 +339,7 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
 - Photos always sit under a dark shade so text stays readable: hero/page header at 55–70% opacity
   with `rgba(10,10,11,…)` gradients; industry cards at 50% (70% on hover, slow 1.04 zoom).
 - No illustrations, no glossy 3D renders, no AI-generated people. Diagrams are drawn in SVG with
-  the tokens above. The one 3D piece is the system model (§6), drawn as a line drawing.
+  the tokens above. 3D is only for the system (§6): the line drawing, and the home hero scene.
 - Team: no portrait cards. Reed leads (`.lead-member`) with one real event photo; the others are three
   text columns (`.team`) that say what each person does for the client. "Check us" (`.check-us`) follows, with
   four links a visitor can verify. Only put claims there that the site can back up.

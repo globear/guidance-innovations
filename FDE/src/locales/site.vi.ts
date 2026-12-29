@@ -30,6 +30,7 @@ export const viSite: SiteText = {
       ["Cài đặt cố định khi triển khai, hiếm khi xem lại", "Chỉnh sửa của đội ngũ thành quy tắc được duyệt, mỗi tuần"],
     ],
   },
+  model: { pause: "Tạm dừng mô hình", play: "Chạy mô hình" },
   story: {
     eyebrow: "Hệ thống hoạt động ra sao", title: "Từ một dòng trong ERP đến một hành động hoàn tất.",
     lead: "Theo dõi một lần đặt thêm hàng qua toàn bộ hệ thống, từ con số tồn kho đến đơn mua hàng.",
