@@ -558,14 +558,13 @@ html[lang^="zh"] .df-tabs button, html[lang^="zh"] .df-zlabel, html[lang^="zh"] 
 .team .role { margin: 4px 0 18px; }
 .lead-member .skills, .team .skills { color: var(--muted); font-size: 15px; }
 .team .skills { margin-top: 14px; }
-.check-us { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.check-us { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
 .check-us a { display: flex; flex-direction: column; gap: 14px; padding: 28px 24px 24px 0; }
 .check-us a + a { padding-left: 24px; border-left: 1px solid var(--line); }
 .check-us p { color: var(--muted); margin-bottom: 12px; }
 .check-us svg, .check-us .arrow { margin-top: auto; }
 .check-us a:hover .h3 { color: #b83a0c; }
-@media (max-width: 1000px) { .check-us { grid-template-columns: repeat(2, minmax(0, 1fr)); } .check-us a, .check-us a + a { padding: 24px 20px; border-left: 0; border-bottom: 1px solid var(--line); } }
-@media (max-width: 760px) { .lead-member, .team, .check-us { grid-template-columns: minmax(0, 1fr); } .check-us a, .check-us a + a { padding-inline: 0; } }
+@media (max-width: 760px) { .lead-member, .team, .check-us { grid-template-columns: minmax(0, 1fr); } .check-us a, .check-us a + a { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } }
 
 .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .cert {

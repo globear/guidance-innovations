@@ -193,7 +193,6 @@ export const msSite: SiteText = {
     check: {
       eyebrow: "Semak kami", title: "Jangan percaya kata-kata kami sahaja.",
       items: [
-        { t: "Semak sijil", b: "Setiap satu dibuka di laman web pengeluarnya sendiri." },
         { t: "Bercakap dengan jurutera", b: "Panggilan pertama anda ialah dengan orang yang akan membina sistem anda." },
         { t: "Lihat pada data anda sendiri", b: "Mulakan dengan penilaian data. Anda membaca laporan sebelum apa-apa dibina." },
         { t: "Dapatkan secara bertulis", b: "Setiap projek ada perjanjian pemprosesan data, dan apa yang kami bina adalah milik anda." },

@@ -193,7 +193,6 @@ export const viSite: SiteText = {
     check: {
       eyebrow: "Kiểm chứng", title: "Đừng chỉ tin lời chúng tôi.",
       items: [
-        { t: "Kiểm tra chứng chỉ", b: "Mỗi chứng chỉ mở ngay trên trang web của đơn vị cấp." },
         { t: "Nói chuyện với kỹ sư", b: "Cuộc gọi đầu tiên là với chính người sẽ xây hệ thống cho bạn." },
         { t: "Xem trên dữ liệu của bạn", b: "Bắt đầu bằng đánh giá dữ liệu. Bạn đọc báo cáo trước khi xây bất cứ thứ gì." },
         { t: "Có văn bản rõ ràng", b: "Mỗi dự án đều có thỏa thuận xử lý dữ liệu, và những gì chúng tôi xây là của bạn." },

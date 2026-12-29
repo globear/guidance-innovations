@@ -239,7 +239,6 @@ const en: SiteText = {
     check: {
       eyebrow: "Check us", title: "Don't take our word for it.",
       items: [
-        { t: "Check the certificates", b: "Each one opens on the issuer's own website." },
         { t: "Talk to the engineer", b: "Your first call is with the person who will build your system." },
         { t: "See it on your own data", b: "Start with a data assessment. You read the report before anything is built." },
         { t: "Get it in writing", b: "Every project has a data processing agreement, and you own what we build." },

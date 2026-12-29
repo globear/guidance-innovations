@@ -241,7 +241,7 @@ export function Security() {
 }
 
 // Where each "check us" card leads: certificates, first call, data assessment, security terms.
-const CHECKS = ["#credentials", "/consultation", "/data-assessment", "/security"];
+const CHECKS = ["/consultation", "/data-assessment", "/security"];
 
 export function About() {
   const { c } = useLang();

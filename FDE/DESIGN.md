@@ -342,7 +342,7 @@ headings; links 15px, hover orange; base row in mono 11px with the legal name, P
   the tokens above. 3D is only for the system (§6): the line drawing, and the home hero scene.
 - Team: no portrait cards. Reed leads (`.lead-member`) with one real event photo; the others are three
   text columns (`.team`) that say what each person does for the client. "Check us" (`.check-us`) follows, with
-  four links a visitor can verify. Only put claims there that the site can back up.
+  three links a visitor can follow; the certificates have their own section right below. Only put claims there that the site can back up.
 - Community photos are grouped by event (`fieldEvents`), Reed visible first. Use camera originals, never
   AI-altered versions, and no photo whose event or place is unknown.
 
